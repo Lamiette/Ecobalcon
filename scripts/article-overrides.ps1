@@ -1608,7 +1608,7 @@
             <p>Pour démarrer des graines ou des boutures, tu peux comparer le <a href="https://amzn.to/42G8qDp">terreau de semis, bouturage et repiquage Algoflash sur Amazon</a>. Cet usage est confirmé par la <a href="https://www.algoflash.fr/nos-produits/terreaux/plantes-d-interieur/terreau-semis-bouturage-et-repiquage-algoflash" target="_blank" rel="noopener noreferrer">fiche du fabricant</a>. Pour remplir un grand bac de légumes adultes, choisis un substrat dont l’usage annoncé correspond à la culture en pots ou jardinières ; ne confonds pas ces deux besoins.</p>
             <h2>3. Un arrosoir compact et agréable à utiliser</h2>
             <p>Sur petit espace, le bon arrosoir est celui que tu as envie d’utiliser tous les jours sans t’encombrer. Un modèle léger, précis et facile à ranger suffit largement. Si tu dois slalomer entre des bacs ou arroser des pots suspendus, la maniabilité compte plus que la contenance brute.</p>
-            <p>Un exemple à comparer : l’<a href="https://amzn.to/3EPUPjG">arrosoir à fleurs greemotion sur Amazon</a>. Vérifie sa contenance et son encombrement ; un grand modèle devient lourd lorsqu’il est plein. Si tu as déjà un arrosoir précis et facile à ranger, cet achat n’apporte pas forcément un gain.</p>
+            <p>Un exemple à comparer : l’<a href="https://link.amazon/B0aLkdeSf">arrosoir à fleurs greemotion sur Amazon</a>. Vérifie sa contenance et son encombrement ; un grand modèle devient lourd lorsqu’il est plein. Si tu as déjà un arrosoir précis et facile à ranger, cet achat n’apporte pas forcément un gain.</p>
             <h2>4. Trois outils manuels, pas plus</h2>
             <p>Pour commencer, un mini kit suffit : une pelle, une petite griffe et un sécateur. Avec ça, tu peux rempoter, aérer la surface du terreau, récolter, nettoyer et faire l’essentiel de l’entretien.</p>
             <p>Tu peux acheter les outils au fil des besoins. Pour remplir les pots, le <a href="https://amzn.to/4w6x1wN">transplantoir GARDENA Classic sur Amazon</a> est un exemple d’outil simple. Vérifie la largeur utile par rapport à tes contenants. Pour deux petits pots, une vieille cuillère réservée au jardinage peut suffire.</p>
@@ -1620,7 +1620,7 @@
             <ul>
               <li><a href="https://amzn.to/42Ncy32">Mini-serre Outsunny sur Amazon</a> pour abriter certains semis : vérifie l’encombrement, l’aération et l’ancrage. Elle ne garantit pas une protection contre le gel et peut surchauffer au soleil.</li>
               <li><a href="https://amzn.to/3QO15OK">Kit goutte à goutte programmable Raddy WS-64 sur Amazon</a> pour des absences régulières : vérifie le réservoir et l’alimentation, puis suis le <a href="arroser-plantes-balcon-vacances.html">protocole d’essai avant les vacances</a>.</li>
-              <li><a href="https://amzn.to/3EV8sxW">Filet anti-oiseaux Ortoflex sur Amazon</a> seulement si les oiseaux viennent piocher dans les bacs. Ce filet ne sert pas de brise-vent ; pose-le tendu, sans piège pour la faune, conformément à sa notice.</li>
+              <li><a href="https://link.amazon/B0dyMYwjq">Filet anti-oiseaux Windhager Ortonet sur Amazon</a> seulement si les oiseaux viennent piocher dans les bacs. Ce filet ne sert pas de brise-vent ; pose-le tendu, sans piège pour la faune, conformément à sa notice.</li>
             </ul>
             <h2>Ce qu’il vaut mieux éviter au début</h2>
             <p>Évite d’acheter trop petit, trop décoratif ou trop spécialisé dès la première saison. Ce qui tient dans un panier en rayon ne correspond pas toujours à la réalité d’un balcon urbain chauffé, venteux ou très ensoleillé.</p>
@@ -1695,7 +1695,7 @@
             <p>Avec les aromatiques, la récolte fait partie de l’entretien. Plus tu pinces et coupes intelligemment, plus la plante se ramifie et reste productive.</p>
             <p>Arrose selon le groupe de plantes : assez régulièrement pour basilic ou persil, plus modérément pour thym et romarin. Si tu veux stabiliser l’humidité dans les pots, un <a href="paillage-sur-balcon-ecolo.html">paillage léger</a> reste utile, même sur un petit coin aromatique.</p>
             <h2>Quelques repères utiles pour choisir</h2>
-            <p>Si tu veux jeter un œil à quelques exemples : <a href="https://amzn.to/4jF5qx9">kit de graines bio pour balcon</a>, <a href="https://amzn.to/3Sjt2Lu">kit d’herbes aromatiques</a> ou <a href="https://amzn.to/43eoUme">graines de basilic bio</a>.</p>
+            <p>Si tu veux jeter un œil à quelques exemples : <a href="https://amzn.to/4jF5qx9">kit de graines bio pour balcon</a>, <a href="https://amzn.to/3Sjt2Lu">kit d’herbes aromatiques</a> ou <a href="https://link.amazon/B04q7HAIC">graines de basilic bio</a>.</p>
             <h2>Les erreurs les plus fréquentes</h2>
             <p>Mélanger dans le même pot des plantes qui n’ont pas les mêmes besoins.</p>
             <p>Trop arroser des aromatiques méditerranéennes.</p>
@@ -2884,6 +2884,10 @@
       DateModified = "2026-07-12T16:00:00.000Z"
       ReviewNote = "La sélection reste indicative : aucune plante en pot n'est indestructible. La résistance dépend aussi de l'acclimatation, du volume de substrat, du drainage, de la durée de la chaleur, du vent et de la rusticité hivernale locale."
       BodyReplacements = @(
+        [ordered]@{
+          Old = "https://amzn.to/4m2gTI4"
+          New = "https://link.amazon/B08aJME1Y"
+        },
         [ordered]@{
           Old = "<p>Voici une sélection testée et approuvée pour les balcons exposés plein sud, en été, même en cas de vague de chaleur.</p>"
           New = "<p>Voici une sélection de plantes généralement adaptées aux situations chaudes et drainées. Elle ne constitue pas un essai comparatif EcoBalcon : en pot, même une espèce tolérante à la sécheresse doit être acclimatée, surveillée et arrosée selon son substrat.</p>"

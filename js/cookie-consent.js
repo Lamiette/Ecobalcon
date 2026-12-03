@@ -446,14 +446,15 @@
       return;
     }
     const host = destination.hostname.toLowerCase();
+    const isShortLink = host === "amzn.to" || host === "link.amazon";
     if (!/^https?:$/.test(destination.protocol) ||
-        (host !== "amzn.to" && !/^(?:www\.|smile\.)?amazon\.(?:fr|com|co\.uk|de|es|it|ca|com\.be)$/.test(host))) {
+        (!isShortLink && !/^(?:www\.|smile\.)?amazon\.(?:fr|com|co\.uk|de|es|it|ca|com\.be)$/.test(host))) {
       return;
     }
 
     // No full URL, query string, link text or simulator answers are sent.
     const asin = destination.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})(?:\/|$)/i);
-    const shortCode = host === "amzn.to" ? destination.pathname.match(/^\/([a-zA-Z0-9]+)\/?$/)?.[1] : null;
+    const shortCode = isShortLink ? destination.pathname.match(/^\/([a-zA-Z0-9]+)\/?$/)?.[1] : null;
     loadGoogleAnalytics();
     window.gtag("event", "affiliate_click", {
       affiliate_partner: "amazon",

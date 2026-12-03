@@ -65,6 +65,7 @@ test('no affiliate event or tracker without current audience consent', () => {
   for (const consent of [null, { ...accepted(), audience: false }, { audience: true, updatedAt: '2000-01-01T00:00:00Z' }]) {
     const f = fixture(consent);
     f.click();
+    f.click('https://link.amazon/aBc123');
     f.idle.forEach(callback => callback());
     assert.equal(f.events().length, 0);
     assert.equal(f.scripts.size, 0);
@@ -95,9 +96,27 @@ test('simulator middle click identifies the product and placement', () => {
   assert.equal(JSON.stringify(payload).includes('tag='), false);
 });
 
+test('new Amazon short links preserve the case of the code without sending the query', () => {
+  const f = fixture(accepted(), { pathname: '/simulateur/' });
+  f.click('https://link.amazon/aBc123?private=secret', { inGear: true });
+  assert.equal(f.events().length, 1);
+  const payload = f.events()[0][2];
+  assert.equal(payload.affiliate_id, 'aBc123');
+  assert.equal(payload.affiliate_context, 'simulator');
+  assert.equal(payload.affiliate_placement, 'recommendation');
+  assert.equal(JSON.stringify(payload).includes('secret'), false);
+});
+
 test('internal, lookalike, non-http, cancelled and right clicks are ignored', () => {
   const f = fixture(accepted());
-  for (const url of ['https://ecobalcon.com/articles/test/', 'https://amazon.fr.evil.example/dp/B09KM8VJC4', 'https://amzn.to.evil.example/a', 'ftp://amzn.to/a']) f.click(url);
+  for (const url of [
+    'https://ecobalcon.com/articles/test/',
+    'https://amazon.fr.evil.example/dp/B09KM8VJC4',
+    'https://amzn.to.evil.example/a',
+    'https://link.amazon.evil.example/a',
+    'https://other.link.amazon/a',
+    'ftp://amzn.to/a'
+  ]) f.click(url);
   f.click(undefined, { defaultPrevented: true });
   f.click(undefined, { type: 'auxclick', button: 2 });
   assert.equal(f.events().length, 0);

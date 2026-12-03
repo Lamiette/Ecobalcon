@@ -19,6 +19,7 @@ $contactThanksUrl = "$siteUrl/contact/merci/"
 $contactFormAction = "https://formsubmit.co/$contactEmail"
 $contactShareImageUrl = "$siteUrl/images/balcon-soleil.webp"
 $themeColor = "#2f6f59"
+$affiliateUrlPrefixPattern = 'https?://(?:(?:www\.)?(?:amzn\.to/|amazon\.)|link\.amazon/)'
 $googleAnalyticsMeasurementId = "G-L952X34SHR"
 $microsoftClarityProjectId = "w4a97sk52t"
 $articleOverrides = @{}
@@ -1395,7 +1396,7 @@ function New-AnchorHtml {
     return "<a href=`"$url`">$safeText</a>"
   }
 
-  if ($url -match '^https?://(www\.)?amzn\.to/' -or $url -match '^https?://(www\.)?amazon\.') {
+  if ($url -match ('^' + $affiliateUrlPrefixPattern)) {
     return "<a href=`"$url`" target=`"_blank`" rel=`"nofollow sponsored noopener noreferrer`">$safeText</a>"
   }
 
@@ -1639,8 +1640,9 @@ function Ensure-AffiliateLinkRel {
 
   if ([string]::IsNullOrWhiteSpace($bodyHtml)) { return "" }
 
-  $updated = [regex]::Replace($bodyHtml, '<a href="(https?://(?:www\.)?(?:amzn\.to|amazon\.)[^"]+)"(?![^>]*\brel=)([^>]*)>', '<a href="$1"$2 target="_blank" rel="nofollow sponsored noopener noreferrer">')
-  $updated = [regex]::Replace($updated, '<a href="(https?://(?:www\.)?(?:amzn\.to|amazon\.)[^"]+)"([^>]*)\brel="([^"]*)"', {
+  $affiliateAnchorPattern = '<a href="(' + $affiliateUrlPrefixPattern + '[^"]+)"'
+  $updated = [regex]::Replace($bodyHtml, ($affiliateAnchorPattern + '(?![^>]*\brel=)([^>]*)>'), '<a href="$1"$2 target="_blank" rel="nofollow sponsored noopener noreferrer">')
+  $updated = [regex]::Replace($updated, ($affiliateAnchorPattern + '([^>]*)\brel="([^"]*)"'), {
     param($m)
     $url = $m.Groups[1].Value
     $attrs = $m.Groups[2].Value
@@ -1662,7 +1664,7 @@ function Ensure-AffiliateDisclosure {
   param([string]$bodyHtml)
 
   if ([string]::IsNullOrWhiteSpace($bodyHtml)) { return "" }
-  $affiliatePattern = 'href="https?://(?:www\.)?(?:amzn\.to|amazon\.)'
+  $affiliatePattern = 'href="' + $affiliateUrlPrefixPattern
   if ($bodyHtml -notmatch $affiliatePattern) { return $bodyHtml }
 
   $disclosureLine = '            <p class="affiliate-disclosure">Liens affiliés Amazon. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.</p>'

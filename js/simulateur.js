@@ -388,7 +388,7 @@ function getGearRecommendations(filters) {
       title: "Un arrosoir maniable",
       text: "Exemple documentaire : l’arrosoir à fleurs greemotion, si tu cherches un outil simple pour arroser à la main.",
       check: "Vérifie la contenance, l’encombrement et le poids rempli. Garde ton arrosoir actuel s’il permet déjà un arrosage précis.",
-      link: "https://amzn.to/3EPUPjG",
+      link: "https://link.amazon/B0aLkdeSf",
       label: "Voir l’arrosoir greemotion sur Amazon",
       affiliate: true
     },
