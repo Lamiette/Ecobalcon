@@ -1,5 +1,41 @@
 ﻿function Get-ArticleOverrides {
   return [ordered]@{
+    "rose-de-noel-en-pot-balcon" = [ordered]@{
+      Title = "Comment garder une rose de Noël en pot sur le balcon ?"
+      SeoTitle = "Rose de Noël en pot sur le balcon"
+      Description = "Une rose de Noël offerte en hiver ? Choisis sa place sur le balcon, vérifie le cache-pot, puis décide quand l’arroser et quand la rempoter."
+      Intro = "Installe ta rose de Noël dehors, à mi-ombre, à l’abri du vent et des pluies battantes. Si son pot est percé et s’égoutte bien, garde-le pendant la floraison. Vérifie le terreau sous la surface avant d’arroser pour le garder frais et éviter l’eau stagnante."
+      DatePublished = "2026-12-06T13:08:00+01:00"
+      DateModified = "2026-12-06T13:08:00+01:00"
+      TimeRequired = "PT4M"
+      AuthorName = "Clara Fontaine"
+      Category = "Plantes & semis"
+      ImageFileName = "rose-de-noel-hellebore-niger.jpg"
+      ImageAlt = "Rose de Noël aux fleurs blanches dans un pot gris orné"
+      BodyHtml = @'
+            <h2>À l’arrivée, vérifie par où l’eau peut sortir</h2>
+            <p>Regarde l’étiquette. La rose de Noël est <em>Helleborus niger</em>, une vivace à fleurs généralement blanches. Elle fleurit en hiver, à une date qui varie selon la variété et le climat. Des boutons encore fermés en décembre peuvent s’ouvrir après les fêtes. La <a href="https://www.snhf.org/fiche-plante/hellebore-noire-rose-de-noel/" target="_blank" rel="noopener noreferrer">fiche de la Société nationale d’horticulture de France</a> aide à distinguer la rose de Noël des autres hellébores.</p>
+            <ul>
+              <li><strong>Le pot en plastique est percé.</strong> Retire l’emballage cadeau, sors le pot de son cache-pot étanche et vide l’eau éventuellement retenue. Garde le pot d’origine pendant la floraison tant qu’il s’égoutte bien.</li>
+              <li><strong>La plante pousse directement dans un contenant sans trous.</strong> Dès que le terreau est dégelé, glisse la motte (le bloc formé par les racines et le terreau) entière dans un pot percé à peine plus grand. Comble les vides autour de la motte avec du terreau en gardant la base des tiges au même niveau. Si la motte a besoin d’eau, arrose et vérifie que le pot s’égoutte.</li>
+            </ul>
+            <p>Garde la plante hors de portée des enfants et des animaux. Toutes ses parties sont toxiques en cas d’ingestion. Si une personne en a avalé, contacte un <a href="https://centres-antipoison.net/les-centres" target="_blank" rel="noopener noreferrer">centre antipoison</a> sans attendre les symptômes. Pour un animal, contacte un vétérinaire.</p>
+
+            <h2>Trouve un coin lumineux et abrité dehors</h2>
+            <p>Sur un balcon en France métropolitaine, cherche une mi-ombre lumineuse, avec un peu de soleil doux le matin ou une lumière indirecte le reste du jour. Un coin près du mur, sous l’avancée du balcon du dessus, peut abriter le pot des pluies battantes et des rafales. Pose-le sur un support stable à l’intérieur de la rambarde.</p>
+            <p>Si la plante a séjourné dans une pièce chauffée et qu’il gèle dehors, place-la provisoirement dans un endroit lumineux, frais et hors gel. Une véranda non chauffée convient si elle reste hors gel. En appartement, choisis le coin lumineux le plus frais, loin d’un radiateur, jusqu’au premier redoux. Si un gel marqué ou prolongé est annoncé ensuite, le <a href="proteger-pots-gel-balcon.html">guide de protection des pots contre le gel</a> montre comment isoler le contenant en laissant les trous libres.</p>
+
+            <h2>Arrose selon l’humidité sous la surface</h2>
+            <p>Sous un auvent, la pluie peut mouiller la rambarde et laisser le pot sec. Enfonce un doigt dans le terreau sur la longueur d’une phalange, entre les tiges et la paroi. Si le terreau est encore légèrement humide à cette profondeur, attends. S’il est mouillé, vide la soucoupe éventuelle et regarde si les trous sont libres. Si le pot reste lourd et trempé entre deux averses, suis le <a href="terreau-humide-hiver-balcon.html">diagnostic du terreau trop humide en hiver</a>.</p>
+            <p>Quand le terreau commence aussi à sécher sous la surface, arrose au pied hors gel, sur une motte dégelée. Verse lentement en deux passages pour laisser l’eau pénétrer. Laisse le pot s’égoutter dans une soucoupe à l’intérieur du balcon, puis vide-la. Si l’eau a filé immédiatement le long de la paroi et que le terreau reste sec au toucher, reprends par petites quantités jusqu’à retrouver un terreau légèrement humide sous la surface.</p>
+            <p>Les fleurs peuvent naturellement pencher. Après une nuit de forte gelée, les fleurs et les feuilles peuvent aussi s’affaisser, puis se redresser avec le redoux. Attends que la motte dégèle avant de vérifier si elle a besoin d’eau. La pépinière <a href="https://www.senteursduquercy.com/helleborus-hellebore/2300-helleborus-niger-rose-de-noel.html" target="_blank" rel="noopener noreferrer">Senteurs du Quercy décrit cette réaction au gel</a>.</p>
+
+            <h2>Après la floraison, regarde si le pot est devenu trop petit</h2>
+            <p>Au printemps, lorsque les fleurs ont fané, vérifie la motte si le pot sèche très vite malgré un bon arrosage. Si les racines forment un réseau serré contre les parois, passe à un contenant stable, percé, juste plus large et assez profond pour loger la motte sans l’écraser. Si le terreau garde sa fraîcheur et que les racines ont encore de la place, conserve le pot.</p>
+            <p>Si le pot de départ mesure 14&nbsp;cm de diamètre, essaie un pot de 17 à 19&nbsp;cm de large qui laisse aussi de la place sous la motte pour du terreau neuf. Mets des gants pour manipuler la plante. Ajoute du terreau pour plantes en pot, riche en matière organique et drainant, sous et autour de la motte. Garde la base des tiges à son niveau d’origine. Arrose une fois pour mettre le terreau en contact avec la motte, puis laisse l’eau s’évacuer. Le guide de <a href="rempoter-plantes-balcon.html">rempotage des plantes de balcon</a> détaille la manipulation de la motte.</p>
+            <p>Avant les grosses chaleurs, déplace le pot à l’ombre claire si le soleil d’été atteint son coin d’hiver. Vérifie plus souvent le terreau quand il fait chaud, en gardant le même repère sous la surface.</p>
+'@
+    }
     "conserver-graines-semis-balcon" = [ordered]@{
       Title = "Comment conserver ses graines pour les prochains semis ?"
       SeoTitle = "Conserver ses graines pour les prochains semis"
@@ -1535,6 +1571,7 @@
             </ul>
             <h2>Décembre</h2>
             <p>Le rythme baisse franchement. C’est le bon moment pour faire le bilan et préparer une saison plus simple l’an prochain.</p>
+            <p>Si tu cherches une floraison d’hiver pour un coin à mi-ombre, découvre comment <a href="rose-de-noel-en-pot-balcon.html">garder une rose de Noël en pot sur le balcon</a>.</p>
             <ul>
               <li>Observe ce qui a bien marché selon l’exposition et les volumes de pots.</li>
               <li>Note les variétés les plus fiables sur ton balcon.</li>
@@ -2119,6 +2156,7 @@
             <h2>Aromatiques et plantes décoratives adaptées</h2>
             <p>Toutes les aromatiques n’aiment pas le soleil brûlant. Le persil, la <a href="menthe-pot-balcon.html">menthe cultivée dans son propre pot</a>, la ciboulette ou parfois la coriandre se plaisent très bien dans une lumière plus modérée. Si tu veux un repère global sur ce sujet, tu peux consulter notre guide sur les <a href="plantes-aromatiques-sur-balcon.html">plantes aromatiques sur balcon</a>.</p>
             <p>Côté décoratif, les bégonias, impatiens, fuchsias, heuchères, fougères ou hostas offrent une belle présence. Un balcon ombragé peut donc devenir très vivant, même sans miser sur les grands classiques du plein soleil.</p>
+            <p>Pour une floraison en hiver à mi-ombre, découvre <a href="rose-de-noel-en-pot-balcon.html">où installer et comment arroser une rose de Noël en pot</a>.</p>
             <h2>Ce qu’il vaut mieux éviter</h2>
             <p>Les tomates, aubergines, poivrons ou la plupart des légumes-fruits ont besoin d’un vrai niveau d’ensoleillement pour produire. Les installer en ombre dense conduit souvent à beaucoup de feuillage et très peu de récolte. Mieux vaut réserver l’espace à des plantes qui utiliseront réellement les conditions du lieu.</p>
             <p>Si la lumière évolue selon les saisons, garde les cultures les plus exigeantes pour la zone la plus claire et déplace les autres si les contenants le permettent.</p>
