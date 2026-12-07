@@ -15,6 +15,15 @@ class PinterestTests(unittest.TestCase):
         self.pin = pins.select(pins.catalog(12), [], self.slot, set())
         self.pin["link"] = self.pin["url"] + "?utm_source=pinterest"
 
+    def test_channel_handles_are_exact(self):
+        hosts = {"www.pinterest.com", "www.pinterest.fr"}
+        self.assertTrue(pins.channel_handle_matches({"name":"@Eco_Balcon"}, "eco_balcon", hosts))
+        self.assertTrue(pins.channel_handle_matches(
+            {"externalLink":"https://www.pinterest.fr/eco_balcon/?view=profile"}, "eco_balcon", hosts))
+        self.assertFalse(pins.channel_handle_matches(
+            {"name":"eco_balcon", "externalLink":"https://www.pinterest.com/personal/"}, "eco_balcon", hosts))
+        self.assertFalse(pins.channel_handle_matches({"name":"eco-balcon"}, "eco_balcon", hosts))
+
     def test_schedule_and_dst(self):
         self.assertEqual(pins.iso(self.slot), "2026-12-08T17:30:00Z")
         summer = datetime.fromisoformat("2027-07-05T07:23:00+00:00")

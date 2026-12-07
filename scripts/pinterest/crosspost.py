@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from PIL import Image, ImageOps
 
-from pins import Buffer, Meta, norm, catalog, render, report, meta_matches, Request, urlopen
+from pins import Buffer, Meta, channel_handle_matches, catalog, render, report, meta_matches, Request, urlopen
 
 SLUG = "rose-de-noel-en-pot-balcon"
 CAPTION = ("On t’a offert une rose de Noël ? 🤍 Elle se plaît dehors, dans un coin lumineux "
@@ -17,11 +17,11 @@ CAPTION = ("On t’a offert une rose de Noël ? 🤍 Elle se plaît dehors, dans
 def instagram(api, org):
     channels = api.graphql("""query Channels($org: OrganizationId!) {
       channels(input:{organizationId:$org}) {
-        id service type externalLink isDisconnected isLocked isQueuePaused
+        id name service type externalLink isDisconnected isLocked isQueuePaused
       }
     }""", {"org": org})["channels"]
     matches = [c for c in channels if c["service"] == "instagram" and
-               norm((c.get("externalLink") or "").rstrip("/").rsplit("/", 1)[-1]) == "ecobalcon"]
+               channel_handle_matches(c, "eco_balcon", {"www.instagram.com", "instagram.com"})]
     if len(matches) != 1:
         raise RuntimeError("Instagram @eco_balcon non identifié de façon unique dans l’organisation Buffer de Pinterest.")
     c = matches[0]

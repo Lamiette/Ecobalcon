@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -29,6 +30,19 @@ metadata { ... on PinterestPostMetadata { url title board { serviceId } } }"""
 def norm(s):
     return "".join(c for c in unicodedata.normalize("NFKD", (s or "").lower())
                    if c.isascii() and c.isalnum())
+
+
+def channel_handle_matches(channel, handle, hosts):
+    """Match the actual handle; Buffer can omit externalLink on some networks."""
+    expected = handle.strip().lstrip("@").casefold()
+    if not expected or not re.fullmatch(r"[a-z0-9._-]+", expected):
+        return False
+    name = (channel.get("name") or "").strip().lstrip("@").casefold()
+    url = urlsplit(channel.get("externalLink") or "")
+    path = url.path.strip("/").split("/")
+    if url.hostname in hosts and len(path) == 1 and path[0]:
+        return path[0].casefold() == expected
+    return name == expected
 
 
 def shorten(text, size):
@@ -202,20 +216,28 @@ class Buffer:
 
     def target(self):
         target = os.environ.get("PINTEREST_CHANNEL_ID", "").strip()
+        handle = PLAN.get("pinterest_handle")
+        hosts = {"pinterest.com", "www.pinterest.com", "pinterest.fr", "www.pinterest.fr", "fr.pinterest.com"}
         board_name = os.environ.get("PINTEREST_BOARD_NAME", "").strip() or PLAN["board"]
         orgs = self.graphql("{ account { organizations { id } } }")["account"]["organizations"]
         channels = []
         for org in orgs:
             result = self.graphql("""query Channels($org: OrganizationId!) {
               channels(input:{organizationId:$org}) {
-                id displayName externalLink service isDisconnected isLocked isQueuePaused
+                id name displayName externalLink service isDisconnected isLocked isQueuePaused
                 metadata { ... on PinterestMetadata { boards { name serviceId } } }
               } }""", {"org": org["id"]})
             for channel in result["channels"]:
                 if channel["service"] != "pinterest":
                     continue
-                handle = (channel.get("externalLink") or "").rstrip("/").rsplit("/",1)[-1]
-                if (channel["id"] == target) if target else ("ecobalcon" in {norm(channel["displayName"]),norm(handle)}):
+                if target:
+                    verified = channel["id"] == target
+                elif handle:
+                    verified = channel_handle_matches(channel, handle, hosts)
+                else:
+                    verified = norm(channel.get("displayName")) == "ecobalcon" or any(
+                        channel_handle_matches(channel, h, hosts) for h in ("ecobalcon", "eco_balcon"))
+                if verified:
                     channels.append((org["id"], channel))
         if len(channels) != 1:
             raise RuntimeError("Impossible d’identifier un compte Pinterest EcoBalcon unique dans Buffer. Vérifier la connexion ou renseigner PINTEREST_CHANNEL_ID.")
