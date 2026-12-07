@@ -14,7 +14,7 @@ on:
         required: true
         default: preview
         type: choice
-        options: [preview, check, draft, publish]
+        options: [preview, check, draft, publish, crosspost]
 
 permissions:
   contents: read
@@ -50,8 +50,13 @@ jobs:
           mode = (os.environ["REQUESTED_MODE"] or "preview" if event == "workflow_dispatch"
                   else config.get("mode", "check") if event == "push"
                   else "publish" if enabled else "skip")
-          if mode not in {"preview", "check", "draft", "publish", "skip"}:
+          if mode not in {"preview", "check", "draft", "publish", "crosspost", "skip"}:
               raise SystemExit("Mode invalide")
+          if mode == "crosspost" and event != "workflow_dispatch":
+              from datetime import datetime, timezone
+              raw = config.get("before")
+              if not raw or datetime.now(timezone.utc) >= datetime.fromisoformat(raw):
+                  raise SystemExit("La demande de publication immédiate a expiré.")
           if mode == "publish" and not enabled:
               raise SystemExit("Publication désactivée. Tester d’abord un brouillon.")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
@@ -78,7 +83,11 @@ jobs:
           PINTEREST_CHANNEL_ID: ${{ vars.PINTEREST_CHANNEL_ID }}
           PINTEREST_BOARD_NAME: ${{ vars.PINTEREST_BOARD_NAME }}
         run: |
-          python scripts/pinterest/pins.py --mode "$REQUESTED_MODE" --out "$RUNNER_TEMP/pinterest-preview"
+          if [ "$REQUESTED_MODE" = crosspost ]; then
+            python scripts/pinterest/crosspost.py
+          else
+            python scripts/pinterest/pins.py --mode "$REQUESTED_MODE" --out "$RUNNER_TEMP/pinterest-preview"
+          fi
       - name: Conserver les aperçus
         if: always() && steps.mode.outputs.mode != 'skip'
         uses: actions/upload-artifact@v4

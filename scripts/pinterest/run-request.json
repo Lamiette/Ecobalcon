@@ -1,4 +1,5 @@
 {
-  "mode": "draft",
-  "enabled": false
+  "mode": "crosspost",
+  "enabled": false,
+  "before": "2026-12-07T20:15:00+00:00"
 }
