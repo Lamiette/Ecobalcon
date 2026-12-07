@@ -1,0 +1,29 @@
+{
+  "board": "Jardinage de balcon",
+  "featured": {
+    "rose-de-noel-en-pot-balcon": {
+      "months": [12, 1],
+      "title": "On t’a offert une rose de Noël ?",
+      "description": "Ta rose de Noël sera mieux dehors, dans un coin lumineux à mi-ombre et abrité du vent. Vérifie que le pot laisse l’eau s’écouler. Découvre où l’installer, quand l’arroser et si un rempotage est utile.",
+      "photo": "images/articles/rose-de-noel-hellebore-niger.jpg",
+      "credit": "https://www.hippopx.com/en/free-photo-zydsa"
+    },
+    "proteger-pots-gel-balcon": {
+      "months": [11, 12, 1, 2, 3],
+      "title": "Gel annoncé : 3 réflexes pour tes pots",
+      "description": "Mets les plantes sensibles à l’abri, isole les parois des pots qui restent dehors et vide l’eau des soucoupes. Le guide EcoBalcon te montre quels pots protéger en priorité avant une nuit froide.",
+      "photo": "images/articles/pots-neige-hiver-unsplash-Cwgvz9u9YyA.jpg",
+      "credit": "https://unsplash.com/photos/planter-and-lantern-covered-with-snow-outdoor-Cwgvz9u9YyA"
+    },
+    "terreau-humide-hiver-balcon": {"months": [11, 12, 1, 2]},
+    "conserver-graines-semis-balcon": {"months": [8, 9, 10, 11]},
+    "rempoter-plantes-balcon": {"months": [2, 3, 4]},
+    "quand-sortir-tomates-poivrons-basilic-balcon": {"months": [4, 5, 6]},
+    "tailler-tomates-balcon": {"months": [6, 7, 8]},
+    "arroser-plantes-balcon-vacances": {"months": [6, 7, 8]},
+    "pots-trop-chauds-balcon": {"months": [6, 7, 8, 9]},
+    "ombrer-balcon-plantes-chaleur": {"months": [6, 7, 8, 9]},
+    "plantes-qui-survivent-a-la-canicule": {"months": [5, 6, 7, 8, 9]},
+    "bouturer-basilic-balcon": {"months": [5, 6, 7, 8, 9]}
+  }
+}
