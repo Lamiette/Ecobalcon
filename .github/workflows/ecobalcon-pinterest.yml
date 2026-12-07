@@ -4,6 +4,9 @@ on:
   schedule:
     # Prepare the upcoming Tuesday and Saturday ahead of time; publish times are Europe/Paris.
     - cron: '23 7 * * 1,4'
+  push:
+    branches: [main]
+    paths: ['scripts/pinterest/run-request.json']
   workflow_dispatch:
     inputs:
       mode:
@@ -22,38 +25,62 @@ concurrency:
 
 jobs:
   pin:
-    if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || vars.PINTEREST_ENABLED == 'true')
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Lire le mode demandé
+        id: mode
+        env:
+          REQUESTED_MODE: ${{ inputs.mode || '' }}
+          EVENT_NAME: ${{ github.event_name }}
+          PINTEREST_ENABLED: ${{ vars.PINTEREST_ENABLED }}
+        run: |
+          python3 - <<'PYMODE'
+          import json, os
+          from pathlib import Path
+          config_path = Path("scripts/pinterest/run-request.json")
+          config = json.loads(config_path.read_text()) if config_path.is_file() else {}
+          enabled = (os.environ["PINTEREST_ENABLED"] == "true" if os.environ["PINTEREST_ENABLED"]
+                     else config.get("enabled") is True)
+          event = os.environ["EVENT_NAME"]
+          mode = (os.environ["REQUESTED_MODE"] or "preview" if event == "workflow_dispatch"
+                  else config.get("mode", "check") if event == "push"
+                  else "publish" if enabled else "skip")
+          if mode not in {"preview", "check", "draft", "publish", "skip"}:
+              raise SystemExit("Mode invalide")
+          if mode == "publish" and not enabled:
+              raise SystemExit("Publication désactivée. Tester d’abord un brouillon.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"mode={mode}", file=out)
+          PYMODE
       - uses: actions/setup-python@v5
+        if: steps.mode.outputs.mode != 'skip'
         with:
           python-version: '3.12'
       - name: Installer le moteur de rendu
+        if: steps.mode.outputs.mode != 'skip'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends fonts-dejavu-core
           python -m pip install 'Pillow==12.2.0'
       - name: Tester la sélection et les garde-fous
+        if: steps.mode.outputs.mode != 'skip'
         run: python -m unittest discover -s scripts/pinterest
       - name: Préparer les épingles
+        if: steps.mode.outputs.mode != 'skip'
         env:
-          REQUESTED_MODE: ${{ inputs.mode || 'publish' }}
-          PINTEREST_ENABLED: ${{ vars.PINTEREST_ENABLED }}
+          REQUESTED_MODE: ${{ steps.mode.outputs.mode }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           PINTEREST_CHANNEL_ID: ${{ vars.PINTEREST_CHANNEL_ID }}
           PINTEREST_BOARD_NAME: ${{ vars.PINTEREST_BOARD_NAME }}
         run: |
-          if [ "$REQUESTED_MODE" = publish ] && [ "$PINTEREST_ENABLED" != true ]; then
-            echo "Publication désactivée. Lancez d’abord le test brouillon."
-            exit 1
-          fi
           python scripts/pinterest/pins.py --mode "$REQUESTED_MODE" --out "$RUNNER_TEMP/pinterest-preview"
       - name: Conserver les aperçus
-        if: always()
+        if: always() && steps.mode.outputs.mode != 'skip'
         uses: actions/upload-artifact@v4
         with:
           name: ecobalcon-pinterest-preview
