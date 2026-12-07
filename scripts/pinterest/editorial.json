@@ -39,6 +39,13 @@
         12,
         1,
         2
+      ],
+      "visual_title": "Terreau humide ?",
+      "visual_motif": "water",
+      "visual_steps": [
+        "Touche le terreau sous la surface",
+        "Vide l’eau du cache-pot",
+        "Vérifie les trous d’évacuation"
       ]
     },
     "conserver-graines-semis-balcon": {
