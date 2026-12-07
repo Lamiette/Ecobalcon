@@ -1,5 +1,42 @@
 ﻿function Get-ArticleOverrides {
   return [ordered]@{
+    "cultiver-ail-en-pot-balcon" = [ordered]@{
+      Title = "Ail en pot sur le balcon : de la plantation à la récolte"
+      SeoTitle = "Cultiver de l’ail en pot sur le balcon"
+      Description = "Quelle jardinière pour planter de l’ail ? Choisis la variété selon la saison, espace les caïeux et apprends à reconnaître le bon moment pour récolter."
+      Intro = "Pour récolter des têtes d’ail sur ton balcon, réserve une jardinière percée d’au moins 25 cm de profondeur et place-la au soleil. Plante une gousse d’ail prévue pour la saison tous les 15 cm environ. Si le terreau est gelé ou gorgé d’eau, attends : le bon contenant compte autant que la date."
+      DatePublished = "2026-12-07T20:59:18+01:00"
+      DateModified = "2026-12-07T20:59:18+01:00"
+      TimeRequired = "PT5M"
+      AuthorName = "Mathias Lancet"
+      Category = "Fiches Techniques"
+      ImageFileName = "tetes-ail-blanc-leon-brooks.jpg"
+      ImageAlt = "Plusieurs têtes d’ail blanc vues de près, avec leurs enveloppes sèches"
+      BodyHtml = @'
+            <h2>Choisis ta variété avant de choisir ta date</h2>
+            <p>Un caïeu est l’une des gousses qui composent une tête d’ail. Pour planter, achète des caïeux vendus comme plants, plutôt que d’utiliser l’ail de cuisine. Lis d’abord la période sur l’étiquette : deux ails roses peuvent se planter à des moments différents.</p>
+            <p>En France métropolitaine, la <a href="https://www.snhf.org/fiche-plante/ail-cultive/" target="_blank" rel="noopener noreferrer">fiche ail de la Société nationale d’horticulture de France</a> situe généralement l’ail blanc ou violet d’automne d’octobre à mi-décembre. Les ails roses à bâton peuvent se planter de décembre à février, tandis que les ails roses sans bâton se plantent plutôt de janvier à mars. Ces repères aident à choisir le plant ; suis ensuite l’étiquette et l’état de ton terreau. Si tu as raté le créneau de ton ail d’automne, ne force pas la plantation : prends un type prévu pour la fin de l’hiver.</p>
+
+            <h2>Combien de gousses mettre dans une jardinière ?</h2>
+            <p>Mesure la longueur intérieure, pas le rebord extérieur. Dans une jardinière longue de <strong>50 cm à l’intérieur</strong>, trois caïeux en une rangée laissent de la place : place-les à 10, 25 et 40 cm d’une extrémité. Tu obtiens 15 cm entre les plantes et 10 cm aux deux bouts. Évite de rajouter un quatrième simplement parce qu’il rentre. Chaque caïeu est destiné à former une tête, mais le nombre et la taille à la récolte dépendent notamment de la reprise, du soleil et de l’eau.</p>
+            <p>Le repère de profondeur du contenant et l’écartement viennent du <a href="https://www.rhs.org.uk/vegetables/garlic/grow-your-own" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer">guide de culture de la Royal Horticultural Society (en anglais)</a>. Pose la jardinière de façon stable, côté intérieur du balcon, en gardant les trous d’évacuation libres. Si ton seul pot est déjà réservé aux semis à venir, garde-le libre : l’ail l’occupera plusieurs mois.</p>
+
+            <h2>Plante pointe en haut et vérifie l’écoulement</h2>
+            <ol>
+              <li>Remplis le pot d’un terreau pour plantes en pot qui s’égoutte, sans boucher les trous. S’il est détrempé ou gelé, ne plante pas encore.</li>
+              <li>Sépare les caïeux juste avant la plantation. Choisis des gousses fermes, garde leur enveloppe et écarte celles qui sont molles ou abîmées.</li>
+              <li>Place chaque gousse base plate en bas et pointe en haut. Recouvre la pointe d’environ 2 à 3 cm de terreau, puis inscris la variété et la date sur une étiquette.</li>
+            </ol>
+            <p>Si le terreau est sec, arrose doucement pour l’humidifier puis laisse l’excès sortir. S’il est déjà frais, n’ajoute pas d’eau par réflexe. Après une pluie, vide la soucoupe et vérifie de nouveau sous la surface. Un pot qui reste lourd et trempé demande d’abord de <a href="terreau-humide-hiver-balcon.html">rétablir l’écoulement</a>, pas de rajouter du terreau ou de l’engrais.</p>
+
+            <h2>Au printemps, arrose pendant les périodes sèches</h2>
+            <p>Sur un balcon couvert, ne te fie pas à la pluie tombée dans la rue. Passe un doigt sous la surface, sans déterrer les gousses. Si le terreau est encore frais, attends ; s’il commence aussi à sécher en profondeur pendant la croissance, arrose au pied puis laisse égoutter. Si seules quelques feuilles jaunissent tôt alors que les autres restent vertes, contrôle d’abord l’humidité : ce signe seul ne suffit pas à décider de récolter.</p>
+
+            <h2>Récolte quand le feuillage sèche, pas à une date fixe</h2>
+            <p>Les plantations d’automne arrivent souvent à maturité entre la fin du printemps et le début de l’été ; celles de fin d’hiver peuvent demander plus de temps. Quand le feuillage sèche nettement et que les têtes sont formées, cesse d’arroser. Vérifie une tête en soulevant le terreau à côté, sans tirer sur la tige. Pour conserver l’ail, soulève les bulbes sans les blesser et fais-les sécher dans un endroit sec et ventilé, à l’abri de la pluie.</p>
+            <p>Si tu décides de reporter la plantation, le <a href="calendrier-du-jardin-de-balcon.html">calendrier du jardin de balcon</a> aide à choisir une autre culture selon le mois et la place disponible.</p>
+'@
+    }
     "rose-de-noel-en-pot-balcon" = [ordered]@{
       Title = "Comment garder une rose de Noël en pot sur le balcon ?"
       SeoTitle = "Rose de Noël en pot sur le balcon"
@@ -301,7 +338,7 @@
             <h2>L’ail d’automne, si tu disposes d’un pot ensoleillé</h2>
             <p>Choisis de l’ail destiné à la plantation, avec une variété dont l’étiquette indique une mise en place en automne. La <a href="https://www.semencemag.fr/images/fiches/semencemag-cultiver-ail-jardin.pdf" target="_blank" rel="noopener noreferrer">fiche des producteurs de plants certifiés d’ail (PDF)</a> distingue les variétés d’automne et de printemps, et déconseille l’ail de consommation comme plant. En cas de doute, garde ce projet pour une variété prévue pour le printemps.</p>
             <p>Choisis un pot d’au moins 25 cm de profondeur, avec environ 15 cm entre les caïeux. Plante chaque caïeu pointe vers le haut, sous environ 2,5 cm de terreau, en respectant aussi les consignes du fournisseur. Utilise un mélange pour culture en pot qui laisse l’eau s’écouler et garde le contenant au soleil.</p>
-            <p>Pour un premier essai, quelques caïeux suffisent. Surveille l’humidité sans détremper le mélange et étiquette le pot. La récolte des bulbes se prépare pour la fin du printemps ou l’été suivant, selon la variété et le climat : l’ail n’est pas une culture à récolter avant Noël.</p>
+            <p>Pour un premier essai, quelques caïeux suffisent. Surveille l’humidité sans détremper le mélange et étiquette le pot. La récolte des bulbes se prépare pour la fin du printemps ou l’été suivant, selon la variété et le climat. Pour calculer le nombre de plants et reconnaître le bon stade de récolte, suis le <a href="cultiver-ail-en-pot-balcon.html">guide de culture de l’ail en jardinière</a>.</p>
             <p>Si tu n’as qu’une jardinière peu profonde ou un balcon à l’ombre presque toute la journée, passe ton tour. Pour mieux comprendre ton exposition, consulte le guide du <a href="balcon-a-lombre-plantes-et-culture.html">balcon à l’ombre</a> avant de consacrer un pot à cette culture.</p>
 
             <h2>Les tulipes se plantent maintenant pour fleurir plus tard</h2>
