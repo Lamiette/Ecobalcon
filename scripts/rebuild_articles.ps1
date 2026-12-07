@@ -1099,6 +1099,7 @@ function Apply-ArticleOverride {
     "Faq",
     "HowTo",
     "Sources",
+    "SourcesCheckedOn",
     "ReviewNote",
     "BodyReplacements"
   )
@@ -1216,6 +1217,7 @@ function New-ArticleFromOverride {
     Faq = if ($override.Contains("Faq")) { $override["Faq"] } else { $null }
     HowTo = if ($override.Contains("HowTo")) { $override["HowTo"] } else { $null }
     Sources = if ($override.Contains("Sources")) { $override["Sources"] } else { $null }
+    SourcesCheckedOn = $override["SourcesCheckedOn"]
     ReviewNote = if ($override.Contains("ReviewNote")) { [string]$override["ReviewNote"] } else { "" }
     BodyReplacements = if ($override.Contains("BodyReplacements")) { $override["BodyReplacements"] } else { $null }
   }
@@ -1310,6 +1312,7 @@ function Get-ArticleSources {
         Faq = $null
         HowTo = $null
         Sources = $null
+        SourcesCheckedOn = $null
         ReviewNote = ""
         BodyReplacements = $null
       }
@@ -1884,6 +1887,13 @@ function Get-ArticleSourcesHtml {
     "            <p>Les références ci-dessous ont été consultées pour vérifier les principaux repères factuels de l'article.</p>"
   }
 
+  $consultationNote = ""
+  if (-not [string]::IsNullOrWhiteSpace($article.SourcesCheckedOn)) {
+    $checkedOn = [DateTime]::ParseExact($article.SourcesCheckedOn, "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture)
+    $dateLabel = $checkedOn.ToString("d MMMM yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("fr-FR"))
+    $consultationNote = "Sources consultées le $dateLabel. "
+  }
+
   return @"
 <!-- eco-sources:start -->
             <section class="article-sources" aria-labelledby="article-sources-heading">
@@ -1892,7 +1902,7 @@ $reviewNote
               <ul class="article-list">
 $itemsHtml
               </ul>
-              <p><small>Sources consultées le 12 juillet 2026. Les conseils sont adaptés aux contraintes d'un balcon et ne remplacent pas les consignes d'un produit autorisé ni un diagnostic professionnel.</small></p>
+              <p><small>${consultationNote}Les conseils sont adaptés aux contraintes d'un balcon et ne remplacent pas les consignes d'un produit autorisé ni un diagnostic professionnel.</small></p>
             </section>
 <!-- eco-sources:end -->
 "@

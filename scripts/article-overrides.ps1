@@ -56,7 +56,7 @@
               <li><strong>Le pot en plastique est percé.</strong> Retire l’emballage cadeau, sors le pot de son cache-pot étanche et vide l’eau éventuellement retenue. Garde le pot d’origine pendant la floraison tant qu’il s’égoutte bien.</li>
               <li><strong>La plante pousse directement dans un contenant sans trous.</strong> Dès que le terreau est dégelé, glisse la motte (le bloc formé par les racines et le terreau) entière dans un pot percé à peine plus grand. Comble les vides autour de la motte avec du terreau en gardant la base des tiges au même niveau. Si la motte a besoin d’eau, arrose et vérifie que le pot s’égoutte.</li>
             </ul>
-            <p>Garde la plante hors de portée des enfants et des animaux. Toutes ses parties sont toxiques en cas d’ingestion. Si une personne en a avalé, contacte un <a href="https://centres-antipoison.net/les-centres" target="_blank" rel="noopener noreferrer">centre antipoison</a> sans attendre les symptômes. Pour un animal, contacte un vétérinaire.</p>
+            <p>Garde la plante hors de portée des enfants et des animaux. Toutes ses parties sont <a href="https://www.poisoncentre.be/app/uploads/2026/02/Brochure-plantes-FR.pdf#page=47" target="_blank" rel="noopener noreferrer">toxiques en cas d’ingestion</a>. Si une personne en a avalé, contacte un <a href="https://centres-antipoison.net/les-centres" target="_blank" rel="noopener noreferrer">centre antipoison</a> sans attendre les symptômes. Pour un animal, contacte un vétérinaire.</p>
 
             <h2>Trouve un coin lumineux et abrité dehors</h2>
             <p>Sur un balcon en France métropolitaine, cherche une mi-ombre lumineuse, avec un peu de soleil doux le matin ou une lumière indirecte le reste du jour. Un coin près du mur, sous l’avancée du balcon du dessus, peut abriter le pot des pluies battantes et des rafales. Pose-le sur un support stable à l’intérieur de la rambarde.</p>
@@ -2628,6 +2628,7 @@
       Description = "Utiliser du compost sur un balcon : dosages simples, plantes qui aiment ça et erreurs à éviter pour nourrir ses pots sans excès."
       Intro = "Avoir du compost ne suffit pas : sur un balcon, il faut surtout savoir en mettre peu, au bon moment et aux bonnes plantes. Bien utilisé, il nourrit les pots et aide à garder un terreau vivant. Mal dosé, il alourdit ou fatigue certaines cultures."
       DateModified = "2026-10-07T11:00:00+02:00"
+      SourcesCheckedOn = "2026-07-12"
       ReviewNote = "Les dosages ont été vérifiés dans le guide ADEME : pour une jardinière ou un pot, le compost mûr doit être mélangé et non utilisé pur. L'ADEME indique notamment un maximum annuel de 20 % de compost ajouté à la terre d'un contenant déjà cultivé."
       Sources = @(
         [ordered]@{
@@ -2845,6 +2846,7 @@
       SeoTitle = "Arroser son potager de balcon à l’eau de cuisson"
       Description = "Potager balcon : semis faciles, eau de cuisson refroidie et gestes simples pour arroser sans gaspiller."
       DateModified = "2026-07-12T16:00:00.000Z"
+      SourcesCheckedOn = "2026-07-12"
       ReviewNote = "Aucune référence institutionnelle consultée ne démontre qu'une eau de cuisson fait mieux pousser les plantes. L'article la présente donc comme une réutilisation ponctuelle d'eau, jamais comme un engrais : uniquement refroidie, non salée, non grasse et sans sauce."
       BodyReplacements = @(
         [ordered]@{
@@ -2900,6 +2902,7 @@
       ImageFileName = "feuilles-oidium-balcon.webp"
       Description = "Feuilles blanches en pot : reconnaître l’oïdium, éviter les confusions et agir simplement sur courgettes, concombres ou tomates."
       DateModified = "2026-07-12T16:00:00.000Z"
+      SourcesCheckedOn = "2026-07-12"
       ReviewNote = "Le diagnostic et les gestes de prophylaxie ont été rapprochés des fiches INRAE sur l'oïdium des cucurbitacées. L'article distingue le feutrage poudreux évolutif des macules argentées naturelles de certaines courgettes."
       BodyReplacements = @(
         [ordered]@{
@@ -2957,6 +2960,7 @@
     "plantes-qui-survivent-a-la-canicule" = [ordered]@{
       SeoTitle = "12 plantes de balcon qui résistent à la canicule"
       DateModified = "2026-07-12T16:00:00.000Z"
+      SourcesCheckedOn = "2026-07-12"
       ReviewNote = "La sélection reste indicative : aucune plante en pot n'est indestructible. La résistance dépend aussi de l'acclimatation, du volume de substrat, du drainage, de la durée de la chaleur, du vent et de la rusticité hivernale locale."
       BodyReplacements = @(
         [ordered]@{
@@ -3014,6 +3018,7 @@
     "calendrier-lunaire-balcon" = [ordered]@{
       SeoTitle = "Calendrier lunaire balcon : semis en pot"
       DateModified = "2026-07-12T16:00:00.000Z"
+      SourcesCheckedOn = "2026-07-12"
       ReviewNote = "Le calendrier lunaire est présenté comme une tradition d'organisation, pas comme une méthode dont l'effet sur les cultures serait scientifiquement démontré. Pour décider, la météo, la saison, l'exposition, l'humidité du terreau et l'état de la plante restent prioritaires."
       BodyHtml = @'
             <h2>Ce qu’il faut retenir</h2>
@@ -3089,6 +3094,7 @@
       Description = "Pucerons, cochenilles, limaces ou aleurodes sur balcon : les gestes simples pour limiter les dégâts sans pesticides et garder des plantes plus résistantes."
       Intro = "Sur un balcon, les nuisibles arrivent souvent vite parce que l’espace est petit et les plantes rapprochées. Le plus efficace n’est pas de traiter à l’aveugle, mais de repérer le bon coupable, de corriger ce qui affaiblit les pots et d’agir avec des gestes simples."
       DateModified = "2026-07-12T16:00:00.000Z"
+      SourcesCheckedOn = "2026-07-12"
       ReviewNote = "Les gestes proposés suivent une logique de lutte intégrée : identifier, retirer mécaniquement les foyers, corriger le stress de la plante et préserver les auxiliaires. Si un produit devient nécessaire, utilise seulement un produit autorisé pour l'usage et respecte strictement son étiquette."
       Sources = @(
         [ordered]@{
@@ -3180,6 +3186,7 @@
       Description = "Récupérateur d’eau de pluie sur balcon sans gouttière : récipient, entonnoir ou surface inclinée ? Compare les solutions et estime les litres récupérables."
       Intro = "Même sans gouttière, un balcon peut récupérer un peu d’eau de pluie utile pour l’arrosage. Le plus important est de rester simple, prudent et cohérent avec l’espace disponible."
       DateModified = "2026-10-07T11:00:00+02:00"
+      SourcesCheckedOn = "2026-07-12"
       ReviewNote = "L'article distingue l'usage extérieur autorisé de l'eau de pluie, qui reste non potable, et les précautions propres au balcon : poids, écoulement, règlement de copropriété et prévention de l'eau stagnante accessible aux moustiques."
       Sources = @(
         [ordered]@{

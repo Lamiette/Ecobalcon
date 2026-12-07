@@ -6,9 +6,11 @@ Tu travailles dans EcoBalcon, site statique français consacré au jardinage sur
 
 Choisis un sujet pertinent en autonomie, puis crée UN article ou améliore UNE page existante si elle répond déjà à la même intention. Intègre et vérifie le résultat localement. Une demande de ma part précisant un sujet, une URL, une création ou une simple révision prime sur ces choix par défaut ; adapte le travail sans me faire remplir un formulaire.
 
+Pour une retouche ciblée (corriger un conseil, un lien, une légende ou une formulation), passe directement à la page et à sa source durable. Vérifie les faits que tu modifies, puis les passages, métadonnées et sorties de génération que la retouche peut affecter. Le choix du sujet, le brief complet et la relecture intégrale s'appliquent aux créations et aux révisions de fond. Pour une retouche, garde une trace concise si elle comporte une nouvelle vérification factuelle ou un arbitrage utile à retrouver.
+
 Ordre de priorité : exactitude des conseils, réponse utile au lecteur, cohérence avec le site, clarté de rédaction, puis optimisation SEO. Les fourchettes de longueur, exemples de plans et nombres de liens sont des repères, jamais des quotas. Ne sacrifie pas un conseil essentiel pour atteindre une longueur ou varier artificiellement un titre.
 
-Le résultat est satisfaisant si :
+Pour une création ou une révision de fond, le résultat est satisfaisant si :
 
 - la question principale reçoit une réponse claire dès le début ;
 - l'article apporte une aide précise que les pages voisines n'apportent pas déjà ;
@@ -104,7 +106,7 @@ Repères de formulation — à adapter, pas à recopier :
 
 Utilise des titres H2/H3 explicites, des paragraphes lisibles et des termes horticoles expliqués au premier emploi. Listes pour les gestes ou choix parallèles ; tableaux lorsque la comparaison gagne à être vue ensemble. Ne dis pas en prose tout ce que le tableau dit déjà. Pas de quota de mots, de sections ou de répétitions du mot-clé. Évite le vocabulaire publicitaire et les transitions interchangeables : « guide ultime », « havre de paix », « dans cet article, nous allons explorer ».
 
-Pour une amélioration, relis toute la page : introduction, encadrés, corps, tableaux, FAQ visible et données structurées. Retire les anciennes affirmations invalidées par la correction et conserve les détails utiles propres à l'article. Ne remplace pas un contenu précis par une réécriture générique plus prudente.
+Pour une révision de fond, relis toute la page : introduction, encadrés, corps, tableaux, FAQ visible et données structurées. Retire les anciennes affirmations invalidées par la correction et conserve les détails utiles propres à l'article. Ne remplace pas un contenu précis par une réécriture générique plus prudente.
 
 ## 6. Titres, SEO, liens et recommandations de matériel
 
@@ -120,7 +122,9 @@ Conserve la signature d'une page révisée. Pour une création, utilise Clara Fo
 
 Prépare le maillage interne dès le brief : repère et lis les guides EcoBalcon qui répondent aux questions secondaires du sujet (contenants, substrat, eau, exposition, saison, culture ou problème identifié). Insère les liens pertinents au moment où ils aident le lecteur à agir, avec des ancres descriptives, au lieu de les regrouper dans les derniers paragraphes. La réponse essentielle reste dans l'article. Lors d'une révision, conserve les liens contextuels utiles déjà présents et justifie leur retrait s'ils deviennent hors sujet. Les blocs automatiques « À lire aussi », le menu et le footer ne remplacent pas ce maillage dans le corps. Ajoute aussi des liens entrants depuis les pages proches lorsque le contexte s'y prête. Aucun quota ni ratio interne/externe ne justifie un lien forcé ; vérifie les URLs canoniques, les ancres et les répétitions dans le rendu final.
 
-Pour les liens documentaires externes visibles, privilégie une page précise en français qui apporte un complément utile ou permet de vérifier un point décisif. Cite une même référence une seule fois lorsque cela suffit et évite les attributions répétées à chaque paragraphe. Un lien vers une page en anglais reste exceptionnel : apporte-t-il une information nécessaire introuvable en français ? Si oui, annonce la langue et résume en français l'information utile, sans obliger le lecteur à quitter l'article pour comprendre le conseil. Garde les autres références dans la note de travail. Un guide interne facilite le parcours de lecture ; il ne remplace pas une source factuelle indépendante.
+Pour un conseil décisif que le lecteur doit pouvoir vérifier (seuil chiffré, dosage, toxicité), cite près du passage une page fiable qui confirme précisément l'affirmation dans les conditions décrites. Par exemple, un annuaire des centres antipoison indique qui contacter et une fiche toxicologique documente le risque. Une référence précise suffit lorsqu'elle couvre le conseil. Garde les autres vérifications dans la note de travail.
+
+Privilégie les pages en français pour les liens documentaires visibles. Réserve le lien en anglais aux informations nécessaires introuvables en français. Signale la langue et résume l'information utile dans l'article. Ajoute un lien documentaire de complément s'il aide à comprendre ou à agir et cite chaque référence une fois lorsque cela suffit.
 
 Ne transforme pas chaque article en liste d'achats. Si du matériel est pertinent, explique besoin, critères, encombrement, limites et alternative avec l'existant. L'affiliation reste facultative. Utilise seulement les liens affiliés déjà fournis ou présents dans le projet, conserve mentions et attributs, vérifie produit et variante à partir du fabricant. N'invente ni identifiant, prix, stock, note ni résultat de test. Une redirection valide ne prouve pas l'adéquation du produit.
 
@@ -148,7 +152,7 @@ Pièges à contrôler :
 
 - Intro et BodyHtml ne doivent pas répéter l'introduction. Un BodyReplacements littéral peut ne rien remplacer ou répéter un ajout au rebuild suivant : préfère un BodyHtml durable pour une révision substantielle, sinon contrôle correspondance et absence de duplication. Lors du portage vers BodyHtml, retire ou adapte les BodyReplacements devenus redondants pour cet article.
 - Faq et HowTo alimentent des données structurées, pas automatiquement le texte visible. Vérifie leur concordance avec la page ; des valeurs vides peuvent laisser réapparaître une ancienne définition interne. Contrôle le JSON-LD produit plutôt que supposer sa suppression. Ne confonds pas temps de lecture et durée d'exécution d'un HowTo. Si un ancien schéma devient faux, corrige sa définition source pour la seule page concernée ; si aucun contenu visible ne le justifie, retire sa définition ciblée dans le générateur et régénère. N'invente pas une FAQ pour conserver un schéma.
-- Applique la sélection des liens publics définie en section 6 ; conserve les références de vérification dans la note de travail. Lorsqu'une citation publique est utile, place-la près du conseil concerné ou dans un court bloc de références, sans doubler le même lien. Sources et ReviewNote sont utilisables si leur rendu est exact. Si le template affiche une ancienne date de consultation imposée, utilise les citations retenues dans le corps et signale le problème séparément ; ne prétends pas à une vérification à une autre date.
+- Si un bloc de références aide le lecteur, utilise Sources et ReviewNote avec les références retenues en section 6. Renseigne le champ facultatif SourcesCheckedOn au format yyyy-MM-dd si la date réelle de consultation des références du bloc est documentée. Vérifie le bloc dans le rendu généré.
 - Ajoute les liens entrants dans les sources des anciens articles. Ne change pas leurs métadonnées sans raison éditoriale.
 
 Séquence depuis la racine :
@@ -164,7 +168,7 @@ Vérifie le rendu frais, car le service worker peut montrer une ancienne version
 
 ## 9. Relire, corriger et décider si le résultat est prêt
 
-Fais une lecture critique distincte de la rédaction, idéalement par un sous-agent. Demande des défauts précis, avec le passage concerné et la correction attendue ; une appréciation générale ou une note sur dix ne suffit pas.
+Pour une création ou une révision de fond, fais une lecture critique distincte de la rédaction, idéalement par un sous-agent. Demande des défauts précis, avec le passage concerné et la correction attendue. Pour une retouche ciblée, relis le passage modifié et les éléments qu'il affecte.
 
 Lecture débutant : peut-il réaliser l'action sans connaissance implicite ? Repère les mots « adapté », « régulier », « suffisant », « léger », « un peu » et « quelques jours ». Garde-les lorsqu'ils sont clairs en contexte ; sinon précise observation, mesure ou geste. Assure-toi que le point le plus difficile est réellement résolu.
 
@@ -172,7 +176,7 @@ Lecture éditeur : quelle est la réponse en une phrase ? Quel passage apporte l
 
 Lecture de cohérence : vérifie ensemble texte, introduction, tableaux, légendes, FAQ visible, métadonnées et JSON-LD. Une réserve du corps ne doit pas devenir une certitude dans une réponse courte. Dans une révision, recherche aussi les anciennes formulations désormais contradictoires.
 
-Corrige les défauts substantiels avant livraison. Recontrôle les passages modifiés et les sorties concernées ; ne relance pas un audit complet pour une simple retouche de phrase. Arrête la boucle quand les critères de la section 1 sont satisfaits et qu'aucun défaut factuel ou technique bloquant ne subsiste. Si un blocage réel persiste après les alternatives raisonnables, documente-le et livre un statut de brouillon, pas une conformité inventée. Si le blocage apparaît après génération, conserve le travail non prêt dans la note, puis annule uniquement tes modifications non prêtes dans les sources actives et sorties générées en te fondant sur l'état initial, jamais sur une restauration globale à HEAD. Préserve la page existante et le travail préexistant ; une simple limitation du contrôle visuel ne demande pas ce repli.
+Corrige les défauts substantiels avant livraison. Recontrôle les passages modifiés et les sorties concernées. Termine quand le résultat attendu est atteint et qu'aucun défaut factuel ou technique bloquant ne subsiste. Si un blocage réel persiste après les alternatives raisonnables, documente-le et livre un statut de brouillon, pas une conformité inventée. Si le blocage apparaît après génération, conserve le travail non prêt dans la note, puis annule uniquement tes modifications non prêtes dans les sources actives et sorties générées en te fondant sur l'état initial, jamais sur une restauration globale à HEAD. Préserve la page existante et le travail préexistant ; une simple limitation du contrôle visuel ne demande pas ce repli.
 
 Vérification technique proportionnée :
 
@@ -187,7 +191,7 @@ Lance git diff --check. Vérifie la page localement sur ordinateur et mobile si 
 
 ## 10. Livrer un bilan court et vérifiable
 
-Indique :
+Pour une retouche ciblée, indique l'URL, la correction, les vérifications réalisées et les éventuelles limites. Pour une création ou une révision de fond, indique :
 
 - création ou amélioration, sujet, expression principale, URL canonique cible et lien local de vérification ;
 - raison du choix et apport concret par rapport aux pages proches ;
