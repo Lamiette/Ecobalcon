@@ -10,6 +10,10 @@ Aucun abonnement ni API d’IA nécessaire. Les articles viennent du sitemap Eco
 saison et les 120 derniers jours de l’historique Buffer filtrent les sujets. Les liens UTM
 permettent de mesurer les visites dans GA4. Les visuels sont des cartes 1 000 × 1 500 ;
 les photos ne sont utilisées que si elles figurent explicitement dans editorial.json avec leur source.
+Privilégier la photo en plein cadre pour l’inspiration et une fiche illustrée pour un conseil pratique :
+texte court, composition adaptée au sujet et palettes variées. Les champs `visual_title`, `visual_motif`
+et `visual_steps` permettent de soigner la fiche d’un article sans surcharger le titre public.
+Prévisualiser séparément le Pin vertical et le post Instagram 4:5 avant une modification du moteur.
 
 ## Une seule configuration
 1. [Connecter Pinterest EcoBalcon dans Buffer](https://publish.buffer.com/settings/channels).

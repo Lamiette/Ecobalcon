@@ -3,7 +3,6 @@ import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from PIL import Image, ImageOps
 
 from pins import Buffer, Meta, channel_handle_matches, catalog, render, report, meta_matches, Request, urlopen
 
@@ -46,9 +45,7 @@ def main():
     path = out / (SLUG + ".jpg")
     render(pin, path, 3)
     insta = out / (SLUG + "-instagram.jpg")
-    with Image.open(path) as im:
-        ImageOps.pad(im, (1080,1350), method=Image.Resampling.LANCZOS,
-                     color=im.getpixel((0,0))).save(insta,quality=92,optimize=True)
+    render(pin, insta, 3, instagram=True)
     plans = [
         ("Pinterest",pinterest,path,pin["desc"],
          {"pinterest":{"boardServiceId":board,"title":pin["title"],"url":pin["link"]}},

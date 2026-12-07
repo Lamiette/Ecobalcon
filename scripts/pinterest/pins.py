@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 from zoneinfo import ZoneInfo
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from visuals import render
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "https://ecobalcon.com"
@@ -88,7 +88,10 @@ def catalog(month, root=ROOT):
             continue
         data[slug] = dict(slug=slug, title=shorten(title, 95), desc=shorten(desc, 480),
                           url=elem.text, rank=2 if feature.get("title") else int(bool(seasonal)),
-                          photo=feature.get("photo"), credit=feature.get("credit"))
+                          photo=feature.get("photo"), credit=feature.get("credit"),
+                          visual_title=feature.get("visual_title"),
+                          visual_motif=feature.get("visual_motif"),
+                          visual_steps=feature.get("visual_steps"))
     return list(data.values())
 
 
@@ -125,64 +128,6 @@ def select(candidates, history, slot, skip):
     choices = [p for p in candidates if p["url"] not in used_urls and norm(p["title"]) not in used_titles]
     return next(iter(sorted(choices, key=lambda p: (-p["rank"],
                     hashlib.sha256(f"{slot.date()}:{p['slug']}".encode()).hexdigest()))), None)
-
-
-def font(size, bold=False, serif=False):
-    family = "DejaVuSerif" if serif else "DejaVuSans"
-    return ImageFont.truetype(f"{family}{'-Bold' if bold else ''}.ttf", size)
-
-
-def lines(draw, value, f, width):
-    out = [""]
-    for word in value.split():
-        trial = f"{out[-1]} {word}".strip()
-        if out[-1] and draw.textlength(trial, font=f) > width:
-            out.append(word)
-        else:
-            out[-1] = trial
-    return out
-
-
-def render(pin, path, style):
-    bg, ink, accent = STYLES[style % len(STYLES)]
-    canvas = Image.new("RGB", (1000, 1500), bg)
-    d = ImageDraw.Draw(canvas)
-    d.text((72,70), "E C O B A L C O N", fill=ink, font=font(31, True))
-    d.line((72,134,928,134), fill=ink, width=3)
-    photographic = bool(pin["photo"] and pin["credit"])
-    if photographic:
-        with Image.open(ROOT / pin["photo"]) as source:
-            photo = ImageOps.fit(ImageOps.exif_transpose(source).convert("RGB"), (856,780),
-                                 method=Image.Resampling.LANCZOS, centering=(0.5, 0.53))
-        canvas.paste(photo, (72, 175))
-        y = 1010
-    else:
-        d.rounded_rectangle((72,180,928,790), 42, fill=ink)
-        cx = [500,420,570,500][style % 4]
-        d.ellipse((cx-226,235,cx+226,690), fill=accent)
-        d.line((cx,666,cx,335), fill=ink, width=18)
-        for k, yy in enumerate((370,440,510,580)):
-            s = 1 if k % 2 else -1
-            d.line((cx, yy+50,cx+s*115, yy-5), fill=ink, width=16)
-            x = cx+s*128
-            d.ellipse((x-55,yy-44,x+55,yy+22), fill=ink)
-        d.polygon([(cx-118,635),(cx+118,635),(cx+82,738),(cx-82,738)], fill=bg)
-        d.rounded_rectangle((cx-133,615,cx+133,649), radius=13, fill=bg)
-        y = 860
-    for size in range(85, 39, -3):
-        f = font(size, True, style % 2 == 0)
-        wrapped = lines(d, pin["title"], f, 850)
-        if len(wrapped) * (size + 10) <= (315 if photographic else 470) and all(
-            d.textlength(line, font=f) <= 850 for line in wrapped
-        ):
-            break
-    for line in wrapped:
-        d.text((72,y), line, fill=ink, font=f)
-        y += size + 10
-    d.line((72,1375,928,1375), fill=ink, width=3)
-    d.text((72,1410), "JARDINER SUR SON BALCON", fill=ink, font=font(25, True))
-    d.text((928,1410), "ecobalcon.com", anchor="ra", fill=ink, font=font(25))
-    canvas.save(path, quality=91, optimize=True)
 
 
 class NoRedirect(HTTPRedirectHandler):

@@ -5,7 +5,6 @@ import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
-from PIL import Image, ImageOps
 
 from crosspost import instagram
 from pins import (Buffer, Meta, Request, STYLES, catalog, due_close, iso, parse_date,
@@ -42,13 +41,7 @@ def topic_for_slot(candidates, pinterest, ig, slot, skip):
 
 
 def instagram_image(pin, file, style):
-    original = file.with_name(file.stem + "-source.jpg")
-    render(pin, original, style)
-    with Image.open(original) as im:
-        ImageOps.pad(im, (1080, 1350), method=Image.Resampling.LANCZOS,
-                     color=im.getpixel((0, 0))).save(file, quality=92, optimize=True)
-    original.unlink()
-
+    render(pin, file, style, instagram=True)
 
 def verify_site(pin):
     with urlopen(Request(pin["url"], headers={"User-Agent": "EcoBalcon-Pin-Check/1.0"}), timeout=15) as page:
