@@ -1,6 +1,4 @@
 {
-  "mode": "crosspost",
-  "enabled": false,
-  "before": "2026-12-07T20:20:00+00:00",
-  "request": "rose-de-noel-ecobalcon21"
+  "mode": "check",
+  "enabled": true
 }
