@@ -1,6 +1,10 @@
 # Pinterest EcoBalcon
 
-Deux épingles françaises par semaine, mardi et samedi à 18 h 30 (heure de Paris).
+Deux épingles Pinterest et deux publications Instagram en français par semaine, mardi et samedi
+à 18 h 30 (heure de Paris). Instagram @eco_balcon est géré via le même compte Buffer ; ses
+visuels sont adaptés au fil (1 080 × 1 350) et accompagnés d’une légende spécifique.
+Le paramètre `instagram` de `run-request.json` permet d’arrêter de remplir la file Instagram
+sans arrêter Pinterest. Les publications déjà programmées sont à gérer séparément dans Buffer.
 GitHub Actions prépare les deux prochains créneaux, et Buffer les publie même si le PC est éteint.
 Aucun abonnement ni API d’IA nécessaire. Les articles viennent du sitemap EcoBalcon ; la
 saison et les 120 derniers jours de l’historique Buffer filtrent les sujets. Les liens UTM

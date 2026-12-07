@@ -61,6 +61,7 @@ jobs:
               raise SystemExit("Publication désactivée. Tester d’abord un brouillon.")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print(f"mode={mode}", file=out)
+              print("instagram=" + ("true" if config.get("instagram") is True else "false"), file=out)
           PYMODE
       - uses: actions/setup-python@v5
         if: steps.mode.outputs.mode != 'skip'
@@ -88,6 +89,15 @@ jobs:
           else
             python scripts/pinterest/pins.py --mode "$REQUESTED_MODE" --out "$RUNNER_TEMP/pinterest-preview"
           fi
+      - name: Préparer les publications Instagram
+        if: steps.mode.outputs.instagram == 'true' && (steps.mode.outputs.mode == 'preview' || steps.mode.outputs.mode == 'check' || steps.mode.outputs.mode == 'publish')
+        env:
+          REQUESTED_MODE: ${{ steps.mode.outputs.mode }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PINTEREST_CHANNEL_ID: ${{ vars.PINTEREST_CHANNEL_ID }}
+          PINTEREST_BOARD_NAME: ${{ vars.PINTEREST_BOARD_NAME }}
+        run: |
+          python scripts/pinterest/weekly_instagram.py --mode "$REQUESTED_MODE" --out "$RUNNER_TEMP/pinterest-preview"
       - name: Conserver les aperçus
         if: always() && steps.mode.outputs.mode != 'skip'
         uses: actions/upload-artifact@v4
