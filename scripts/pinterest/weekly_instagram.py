@@ -14,10 +14,14 @@ ACTIVE = {"scheduled", "sending", "sent", "error", "needs_approval"}
 METADATA = {"instagram": {"type": "post", "shouldShareToFeed": True}}
 
 
-def caption(pin):
+def legacy_caption(pin):
     return (f"{pin['title']} 🌱\n\n{pin['desc']}\n\n"
             "Retrouve le guide complet sur ecobalcon.com.\n\n"
             "#EcoBalcon #JardinageDeBalcon #JardinageUrbain")
+
+
+def caption(pin):
+    return pin.get("instagram_text") or legacy_caption(pin)
 
 
 def topic_for_slot(candidates, pinterest, ig, slot, skip):
@@ -25,7 +29,7 @@ def topic_for_slot(candidates, pinterest, ig, slot, skip):
     for post in ig:
         when = parse_date(post.get("dueAt"))
         if post["status"] in ACTIVE and (when is None or when >= slot - timedelta(days=120)):
-            recent.update(p["url"] for p in candidates if caption(p) == post.get("text"))
+            recent.update(p["url"] for p in candidates if post.get("text") in (caption(p), legacy_caption(p)))
     # Reuse the known article for an already-scheduled Pinterest post, even after a retry.
     for post in pinterest:
         if post["status"] not in {"scheduled", "sending", "sent"} or not due_close(post, slot):

@@ -34,9 +34,25 @@ class PinterestTests(unittest.TestCase):
         posts = [{"status":"sent", "dueAt":pins.iso(self.now),
                   "metadata":{"url":self.pin["link"], "title":self.pin["title"]}}]
         choice = pins.select(pins.catalog(12), posts, self.slot, set())
-        self.assertEqual(choice["slug"], "rose-de-noel-en-pot-balcon")
+        self.assertNotEqual(choice["url"], self.pin["url"])
+        self.assertNotEqual(choice["topic"], self.pin["topic"])
+        self.assertNotEqual(pins.layout(choice), pins.layout(self.pin))
         self.assertNotIn("rose-de-noel-en-pot-balcon", {p["slug"] for p in pins.catalog(7)})
         self.assertGreater(min(len(pins.catalog(m)) for m in range(1,13)), 20)
+
+    def test_rotation_avoids_recent_topic_and_format_before_rank(self):
+        def pin(slug, topic, layout, rank):
+            return dict(slug=slug, url=f"https://ecobalcon.com/articles/{slug}/", title=slug,
+                        topic=topic, visual_format=layout, rank=rank)
+        first = pin("pot-gel", "hors-gel", "illustration", 5)
+        same_topic = pin("abri", "hors-gel", "comparison", 10)
+        same_layout = pin("eau", "drainage", "illustration", 10)
+        fresh = pin("ail", "potager", "photo", 1)
+        candidates = [first, same_topic, same_layout, fresh]
+        history = [{"status": "sent", "dueAt": pins.iso(self.now),
+                    "metadata": {"url": first["url"] + "?utm_source=pinterest"}}]
+        self.assertEqual(pins.select(candidates, history, self.slot, set()), fresh)
+        self.assertEqual(pins.select(candidates, [], self.slot, {first["url"]}), fresh)
 
     def test_render_both_formats(self):
         with tempfile.TemporaryDirectory() as tmp:

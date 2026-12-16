@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 from zoneinfo import ZoneInfo
-from visuals import render
+from visuals import layout, render
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "https://ecobalcon.com"
@@ -91,7 +91,9 @@ def catalog(month, root=ROOT):
                           photo=feature.get("photo"), credit=feature.get("credit"),
                           visual_title=feature.get("visual_title"),
                           visual_motif=feature.get("visual_motif"),
-                          visual_steps=feature.get("visual_steps"))
+                          visual_steps=feature.get("visual_steps"), visual_format=feature.get("visual_format"),
+                          visual_choices=feature.get("visual_choices"), visual_note=feature.get("visual_note"),
+                          instagram_text=feature.get("instagram_text"), topic=topic_for(slug))
     return list(data.values())
 
 
@@ -114,20 +116,55 @@ def parse_date(s):
         return None
 
 
+def topic_for(slug):
+    explicit = PLAN["featured"].get(slug, {}).get("topic")
+    if explicit:
+        return explicit
+    for theme, words in (
+        ("drainage", r"arroser|arrosage|drainage|pluie|humide|eau"),
+        ("hors-gel", r"hors-gel|hivern|gel|froid"),
+        ("substrat", r"compost|terreau|rempoter|paillage"),
+        ("amenagement", r"ombre|vent|amenage|materiel|intimite|pot-trop"),
+        ("potager", r"tomate|cultiv|potager|semis|legumes|graines"),
+    ):
+        if re.search(words, slug):
+            return theme
+    return slug
+
+
 def select(candidates, history, slot, skip):
     cutoff = slot.astimezone(timezone.utc) - timedelta(days=120)
     used_urls, used_titles = set(skip), set()
+    recent = []
+    by_url = {p["url"]: p for p in candidates}
     for item in history:
-        if item["status"] in ("scheduled", "sending", "sent", "error"):
-            due = parse_date(item["dueAt"])
+        if item["status"] in ("scheduled", "sending", "sent", "error", "needs_approval"):
+            due = parse_date(item.get("dueAt"))
             if due and due < cutoff:
                 continue
             meta = item.get("metadata") or {}
-            used_urls.add((meta.get("url") or "").split("?")[0])
+            url = (meta.get("url") or "").split("?")[0]
+            used_urls.add(url)
             used_titles.add(norm(meta.get("title")))
+            if (item["status"] in ("scheduled", "sending", "sent") and due and
+                    slot - timedelta(days=14) <= due < slot and url.startswith(BASE + "/articles/")):
+                slug = url.rstrip("/").rsplit("/", 1)[-1]
+                prior = by_url.get(url) or PLAN["featured"].get(slug, {})
+                recent.append((due, prior.get("topic") or topic_for(slug), layout(prior)))
     choices = [p for p in candidates if p["url"] not in used_urls and norm(p["title"]) not in used_titles]
-    return next(iter(sorted(choices, key=lambda p: (-p["rank"],
-                    hashlib.sha256(f"{slot.date()}:{p['slug']}".encode()).hexdigest()))), None)
+    if not choices:
+        return None
+    recent.sort(reverse=True)
+    previous = [layout(p) for p in candidates if p["url"] in skip]
+    themes = {theme for _, theme, _ in recent[:3]}
+    themes.update(p.get("topic", p["slug"]) for p in candidates if p["url"] in skip)
+    last = previous[0] if len(previous) == 1 else recent[0][2] if recent else None
+
+    def score(p):
+        return (p.get("topic", p["slug"]) in themes, layout(p) == last, -p["rank"],
+                hashlib.sha256(f"{slot.date()}:{p['slug']}".encode()).hexdigest())
+
+    return min(choices, key=score)
 
 
 class NoRedirect(HTTPRedirectHandler):

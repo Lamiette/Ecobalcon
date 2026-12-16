@@ -141,10 +141,116 @@ def illustrated_cover(pin, height, style):
     return canvas
 
 
+def layout(pin):
+    if pin.get("visual_format"):
+        return pin["visual_format"]
+    if pin.get("visual_steps"):
+        return "illustration"
+    if pin.get("photo") and pin.get("credit"):
+        return "photo"
+    return "tip"
+
+
+def fit_text(d, text, width, max_size=34):
+    for size in range(max_size, 19, -1):
+        f = font(size)
+        if d.textlength(text, font=f) <= width:
+            return f
+    raise ValueError(f"Texte trop long pour le visuel : {text[:80]}")
+
+
+def comparison_cover(pin, height):
+    canvas = Image.new("RGB", (1000, height), "#1c3932")
+    d = ImageDraw.Draw(canvas)
+    wordmark(d, "#f7eecf")
+    d.text((68, 153), "TROIS OPTIONS", fill="#f1cc79", font=font(27), anchor="lt")
+    title = pin.get("visual_title") or pin["title"]
+    rows, f, leading = headline(d, title, 864, 3, 92)
+    for i, row in enumerate(rows):
+        d.text((65,210+i*leading), row, fill="#fff7df", font=f, anchor="lt")
+    start = max(485, 230+len(rows)*leading)
+    if len(pin.get("visual_choices") or []) != 3:
+        raise ValueError("Un comparatif doit proposer trois choix.")
+    spread = (height-155-start)//3
+    for i, (label, detail) in enumerate(pin["visual_choices"]):
+        y = start + i*spread
+        bg = ("#d5e0bb", "#f7eecf", "#efbd96")[i]
+        d.rounded_rectangle((64,y,936,y+spread-18), radius=24, fill=bg)
+        d.text((96,y+30), label, fill="#1c3932", font=fit_text(d,label,680,41), anchor="lt")
+        d.text((96,y+77), detail, fill="#1c3932", font=fit_text(d,detail,680,31), anchor="lt")
+        # A greenhouse, a window and a covered balcony are distinct actual choices.
+        if pin.get("slug") == "hiverner-citronnier-pot-balcon":
+            cy = y+(spread-18)//2
+            def icon(points):
+                d.line([(845+x,cy+dy) for x,dy in points], fill="#1c3932", width=5, joint="curve")
+            if i == 0:
+                icon([(-29,26),(-29,-3),(0,-31),(29,-3),(29,26),(-29,26)])
+                icon([(0,-28),(0,26)])
+            elif i == 1:
+                icon([(-25,-26),(25,-26),(25,26),(-25,26),(-25,-26)])
+                icon([(0,-26),(0,26)])
+                icon([(-25,0),(25,0)])
+            else:
+                icon([(-28,-20),(29,-20),(29,22)])
+                icon([(-28,22),(29,22)])
+                icon([(-24,22),(-24,2),(4,2),(4,22)])
+    footer(d, "#f7eecf", height)
+    return canvas
+
+
+def tip_cover(pin, height, style):
+    bg, ink, accent, terracotta = PALETTES[style % len(PALETTES)]
+    canvas = Image.new("RGB", (1000, height), ink)
+    d = ImageDraw.Draw(canvas)
+    wordmark(d, bg)
+    d.text((68, 148), "JARDINER EN VILLE", fill=accent, font=font(27), anchor="lt")
+    title = pin.get("visual_title") or pin["title"]
+    rows, f, leading = headline(d,title,840,4,91 if height == 1250 else 97)
+    end = 215+len(rows)*leading
+    diagram = pin.get("slug") == "balcon-venteux-plantes-protection-pots"
+    top = max(int(height*(.66 if diagram else .59)), end+88)
+    shift = 0 if diagram else min(115,max(0,(top-end)//3))
+    for i, row in enumerate(rows):
+        d.text((65,215+shift+i*leading),row,fill=bg,font=f,anchor="lt")
+    if diagram:
+        # Simplified plan: open rail on the left, shelter against the wall on the right.
+        y = (end+top)//2
+        d.line((890,y-136,890,y+120,569,y+120), fill=accent, width=11, joint="curve")
+        d.line((557,y+120,117,y+120), fill=accent, width=2)
+        for cx,cy,r in ((823,y+62,33),(750,y+65,28),(811,y-12,25)):
+            d.ellipse((cx-r,cy-r,cx+r,cy+r), fill=bg, outline=terracotta, width=6)
+        for yy, stop in ((y-65,655),(y-12,553),(y+40,430)):
+            d.line((136,yy,stop,yy), fill=accent, width=4)
+            d.line((stop-15,yy-9,stop,yy,stop-15,yy+9),fill=accent,width=4)
+        d.text((136,y-111),"RAFALES",fill=bg,font=font(22),anchor="lt")
+        d.text((881,y+134),"ANGLE ABRITÉ",fill=bg,font=font(22),anchor="rt")
+    d.rounded_rectangle((64,top,936,height-139),radius=26,fill=accent)
+    note = pin.get("visual_note")
+    if not note:
+        desc = pin.get("desc", "")
+        first = re.split(r"(?<=[.!?])\s+", desc, maxsplit=1)[0]
+        note = first if 16 <= len(first) <= 108 and not first.endswith("?") else "À lire sur EcoBalcon"
+    rows, f, leading = headline(d,note,786,3,56)
+    center = (top+height-139)//2
+    for i, row in enumerate(rows):
+        d.text((100,center-(len(rows)*leading)//2+i*leading),row,fill=ink,font=f,anchor="lt")
+    footer(d,bg,height)
+    return canvas
+
+
 def render(pin, path, style, *, instagram=False):
     height = 1250 if instagram else 1500
-    use_photo = pin.get("photo") and pin.get("credit") and not pin.get("visual_steps")
-    canvas = photo_cover(pin, height) if use_photo else illustrated_cover(pin, height, style)
+    kind = layout(pin)
+    if kind == "photo":
+        if not (pin.get("photo") and pin.get("credit")):
+            raise ValueError("Photo ou provenance manquante")
+        canvas = photo_cover(pin, height)
+    elif kind == "comparison":
+        canvas = comparison_cover(pin, height)
+    elif kind == "illustration":
+        canvas = illustrated_cover(pin, height, style)
+    else:
+        canvas = tip_cover(pin, height, style)
     if instagram:
         canvas = canvas.resize((1080, 1350), Image.Resampling.LANCZOS)
     canvas.save(path, quality=92, optimize=True)

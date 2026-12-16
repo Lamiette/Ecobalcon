@@ -31,7 +31,8 @@
         "Mets les plantes sensibles à l’abri",
         "Isole les parois des pots",
         "Vide l’eau des soucoupes"
-      ]
+      ],
+      "topic": "hors-gel"
     },
     "terreau-humide-hiver-balcon": {
       "months": [
@@ -46,7 +47,8 @@
         "Touche le terreau sous la surface",
         "Vide l’eau du cache-pot",
         "Vérifie les trous d’évacuation"
-      ]
+      ],
+      "topic": "drainage"
     },
     "conserver-graines-semis-balcon": {
       "months": [
@@ -117,6 +119,71 @@
         8,
         9
       ]
+    },
+    "utilisation-compost-sur-balcon": {
+      "topic": "substrat",
+      "visual_format": "illustration"
+    },
+    "hiverner-citronnier-pot-balcon": {
+      "months": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "topic": "hors-gel",
+      "visual_format": "comparison",
+      "title": "Citronnier en hiver : quel abri choisir ?",
+      "description": "Une véranda est utile si elle reste hors gel. En appartement, choisis une pièce fraîche et lumineuse, loin du radiateur. Un balcon couvert peut quand même geler.",
+      "visual_title": "Où mettre ton citronnier ?",
+      "visual_choices": [
+        [
+          "Véranda",
+          "Si elle reste hors gel"
+        ],
+        [
+          "Pièce fraîche",
+          "Claire, loin du radiateur"
+        ],
+        [
+          "Balcon couvert",
+          "Peut quand même geler"
+        ]
+      ],
+      "instagram_text": "Balcon couvert ne veut pas dire hors gel. 🍋\n\nAvant de rentrer ton citronnier, compare les températures minimales là où le pot passera la nuit. Entre une véranda qui gèle et une chambre lumineuse peu chauffée, choisis la chambre.\n\nUne fois le pot à l’abri, vérifie le terreau sous la surface avant d’arroser.\n\n#EcoBalcon #CitronnierEnPot #JardinageDeBalcon"
+    },
+    "cultiver-ail-en-pot-balcon": {
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "topic": "potager",
+      "visual_format": "photo",
+      "title": "De l’ail dans une jardinière ?",
+      "description": "Dans une jardinière de 50 cm de longueur intérieure, prévois trois caïeux en une rangée. Choisis des gousses vendues comme plants, dont la période de plantation figure sur l’étiquette.",
+      "visual_title": "De l’ail en jardinière",
+      "photo": "images/articles/tetes-ail-blanc-leon-brooks.jpg",
+      "credit": "https://commons.wikimedia.org/wiki/File:Garlic_cloves.jpg",
+      "instagram_text": "Un balcon, une jardinière, trois gousses d’ail à planter.\n\nPour une jardinière de 50 cm à l’intérieur, place-les à 10, 25 et 40 cm d’un bord. Vérifie la période de plantation sur l’étiquette : tous les ails ne se plantent pas en même temps.\n\n#EcoBalcon #AilEnPot #PotagerDeBalcon"
+    },
+    "balcon-venteux-plantes-protection-pots": {
+      "topic": "amenagement",
+      "visual_format": "tip",
+      "title": "Balcon venteux : commence par déplacer tes pots",
+      "description": "Éloigne tes contenants du bord exposé. Regroupe les pots stables, côté intérieur du balcon, près d’un mur ou dans un angle plus calme. Garde le passage dégagé.",
+      "visual_title": "Ton balcon prend le vent ?",
+      "visual_note": "Regroupe tes pots dans un angle abrité.",
+      "instagram_text": "Avant d’acheter un brise-vue, regarde où tes pots prennent le plus les rafales.\n\nCommence par déplacer les pots stables du bord exposé vers un angle plus calme, côté intérieur du balcon. Garde le passage libre.\n\n#EcoBalcon #BalconVenteux #JardinageDeBalcon"
+    },
+    "paillage-sur-balcon-ecolo": {
+      "topic": "substrat",
+      "visual_format": "tip",
+      "visual_title": "Paille le pot, pas la tige",
+      "visual_note": "Laisse de l’air autour du pied de la plante."
     }
   }
 }
