@@ -1,5 +1,36 @@
 ﻿function Get-ArticleOverrides {
   return [ordered]@{
+    "hiverner-citronnier-pot-balcon" = [ordered]@{
+      Title = "Citronnier en pot en hiver : où le mettre quand le gel arrive ?"
+      SeoTitle = "Hiverner un citronnier en pot sur le balcon"
+      Description = "Véranda, pièce fraîche ou balcon couvert ? Choisis un abri lumineux et hors gel pour ton citronnier et ajuste l’arrosage sans détremper le pot."
+      Intro = "Si du gel est annoncé, rentre ton citronnier en pot dans un endroit lumineux, frais et hors gel. Une véranda non chauffée convient si elle ne gèle pas la nuit. En appartement, une pièce claire peu chauffée vaut mieux qu’un coin sombre ou qu’une place près du radiateur. Un balcon couvert, lui, ne garantit pas que le pot restera hors gel."
+      DatePublished = "2026-12-16T10:00:00+01:00"
+      DateModified = "2026-12-16T10:00:00+01:00"
+      AuthorName = "Clara Fontaine"
+      Category = "Entretien & astuces"
+      ImageFileName = "citronniers-en-pots-veranda.jpg"
+      ImageAlt = "Citronniers en pots de terre cuite près d’une porte vitrée ouverte"
+      TimeRequired = "PT3M"
+      BodyHtml = @'
+            <h2>Vérifie la température à l’endroit où le pot passera la nuit</h2>
+            <p>Une véranda peut être douce au soleil et presque aussi froide que le balcon avant l’aube. Si tu as un thermomètre à mémoire, pose-le près du pot et lis la température minimale après une nuit froide. N’attends pas de faire ce test si le gel est déjà annoncé : utilise d’abord un abri que tu sais hors gel.</p>
+            <p>Le <a href="https://www.pomologie.fr/lhivernage-des-agrumes/" target="_blank" rel="noopener noreferrer">Centre national de pomologie</a> donne 8 à 10 °C comme température idéale pour l’hivernage des agrumes en pot. C’est un repère pour choisir un abri, pas une limite de survie. Le citronnier est parmi les agrumes les plus sensibles au froid : ne lui applique pas la résistance annoncée pour un autre agrume.</p>
+            <ul>
+              <li><strong>Véranda ou serre non chauffée :</strong> privilégie-la si elle reçoit la lumière du jour et reste hors gel, même tôt le matin.</li>
+              <li><strong>Pièce peu chauffée ou garage avec fenêtre :</strong> place le pot dans la zone qui reçoit le plus de lumière, à distance d’un radiateur. Un garage qui gèle ou qui n’a pas de fenêtre ne convient pas pour tout l’hiver.</li>
+              <li><strong>Balcon couvert :</strong> il peut servir tant qu’il reste hors gel, mais le toit protège surtout de la pluie. Si la température y descend vers zéro, trouve un autre emplacement plutôt que de compter sur le toit ou le voile.</li>
+            </ul>
+            <p>Si tu n’as qu’un séjour chauffé, utilise son coin le plus lumineux, loin du radiateur, comme abri provisoire le temps de trouver mieux. Pour un pot lourd, dégage le trajet et demande de l’aide avant la nuit froide. Le guide pour <a href="proteger-pots-gel-balcon.html">protéger les autres pots du gel</a> aide à choisir lesquels peuvent rester dehors.</p>
+
+            <h2>Avant d’arroser, regarde sous la surface</h2>
+            <p>Une fois le citronnier à l’abri, la pluie ne remplit plus le pot. N’arrête pas pour autant d’arroser tout l’hiver. Quand la surface paraît sèche, enfonce un doigt de quelques centimètres dans le terreau. S’il est encore frais et humide, attends. S’il commence à sécher aussi à cette profondeur, arrose doucement puis laisse le pot s’égoutter. Ne laisse pas l’eau au fond de la soucoupe ou du cache-pot.</p>
+            <p>Des feuilles qui tombent ne disent pas, à elles seules, s’il manque de l’eau. Les <a href="https://www.jardinsdefrance.org/wp-content/uploads/2018/01/JdF645_7_Paroles-d-experts_v2.pdf#page=2" target="_blank" rel="noopener noreferrer">spécialistes des agrumes dans Jardins de France (PDF)</a> décrivent ce signe aussi bien en cas de manque que d’excès d’eau. Si le pot reste lourd et le terreau mouillé, n’arrose pas de nouveau : <a href="terreau-humide-hiver-balcon.html">vérifie d’abord la soucoupe et les trous d’évacuation</a>.</p>
+
+            <h2>Ne ressors pas le pot pour un seul après-midi doux</h2>
+            <p>Au redoux, regarde surtout les températures prévues la nuit. S’il peut encore geler, garde le pot à l’abri ou prévois de pouvoir le rentrer sans difficulté. Quand les nuits restent hors gel, commence dans un coin lumineux mais abrité du vent et du plein soleil ; réhabitue ensuite le feuillage progressivement à son exposition habituelle.</p>
+'@
+    }
     "cultiver-ail-en-pot-balcon" = [ordered]@{
       Title = "Ail en pot sur le balcon : de la plantation à la récolte"
       SeoTitle = "Cultiver de l’ail en pot sur le balcon"
@@ -212,6 +243,7 @@
                 </tbody>
               </table>
             </div>
+            <p>Si tu dois rentrer un agrume, vois <a href="hiverner-citronnier-pot-balcon.html">où hiverner un citronnier en pot</a> quand tu n’as ni serre ni jardin.</p>
             <p>Les jeunes plantes peuvent être plus sensibles au gel que les sujets établis. Un achat récent mérite donc une attention particulière, même si tu possèdes déjà la même espèce depuis plusieurs années.</p>
 
             <h2>Choisis un coin abrité qui reste facile à surveiller</h2>
