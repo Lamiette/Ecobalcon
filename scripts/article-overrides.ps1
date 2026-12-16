@@ -6,12 +6,12 @@
       Description = "Véranda, pièce fraîche ou balcon couvert ? Choisis un abri lumineux et hors gel pour ton citronnier et ajuste l’arrosage sans détremper le pot."
       Intro = "Si du gel est annoncé, rentre ton citronnier en pot dans un endroit lumineux, frais et hors gel. Une véranda non chauffée convient si elle ne gèle pas la nuit. En appartement, une pièce claire peu chauffée vaut mieux qu’un coin sombre ou qu’une place près du radiateur. Un balcon couvert, lui, ne garantit pas que le pot restera hors gel."
       DatePublished = "2026-12-16T10:00:00+01:00"
-      DateModified = "2026-12-16T10:00:00+01:00"
+      DateModified = "2026-12-16T17:57:43+01:00"
       AuthorName = "Clara Fontaine"
       Category = "Entretien & astuces"
       ImageFileName = "citronniers-en-pots-veranda.jpg"
       ImageAlt = "Citronniers en pots de terre cuite près d’une porte vitrée ouverte"
-      TimeRequired = "PT3M"
+      TimeRequired = "PT4M"
       BodyHtml = @'
             <h2>Vérifie la température à l’endroit où le pot passera la nuit</h2>
             <p>Une véranda peut être douce au soleil et presque aussi froide que le balcon avant l’aube. Si tu as un thermomètre à mémoire, pose-le près du pot et lis la température minimale après une nuit froide. N’attends pas de faire ce test si le gel est déjà annoncé : utilise d’abord un abri que tu sais hors gel.</p>
@@ -23,12 +23,20 @@
             </ul>
             <p>Si tu n’as qu’un séjour chauffé, utilise son coin le plus lumineux, loin du radiateur, comme abri provisoire le temps de trouver mieux. Pour un pot lourd, dégage le trajet et demande de l’aide avant la nuit froide. Le guide pour <a href="proteger-pots-gel-balcon.html">protéger les autres pots du gel</a> aide à choisir lesquels peuvent rester dehors.</p>
 
+            <h3>Un exemple sans véranda ni jardin</h3>
+            <p>Imagine un balcon couvert et une chambre d’appoint peu chauffée. Si tu as le choix entre cette chambre avec une fenêtre dégagée et un garage sans lumière, prends la chambre. Fais de la place près de la fenêtre avant de déplacer le bac, sans coincer le feuillage dans un rideau. Garde assez de marge pour ouvrir la fenêtre sans heurter les branches et pour glisser un doigt dans le terreau sans déplacer le pot à chaque contrôle.</p>
+            <p>Si tu pensais laisser le citronnier sur une loggia vitrée, compare plutôt les minima de la loggia et de la pièce de repli. Si la loggia approche de 0 °C avant l’aube, ne te fie pas à sa douceur de l’après-midi. Rentre le citronnier avant la prochaine nuit froide.</p>
+            <p>Prépare aussi l’arrivée du pot : sors-le de son cache-pot si cela allège le déplacement, installe une soucoupe facile à vider et vérifie que le bac tient bien à plat. Inutile d’acheter un nouvel abri si une pièce fraîche et claire répond déjà au besoin.</p>
+
             <h2>Avant d’arroser, regarde sous la surface</h2>
             <p>Une fois le citronnier à l’abri, la pluie ne remplit plus le pot. N’arrête pas pour autant d’arroser tout l’hiver. Quand la surface paraît sèche, enfonce un doigt de quelques centimètres dans le terreau. S’il est encore frais et humide, attends. S’il commence à sécher aussi à cette profondeur, arrose doucement puis laisse le pot s’égoutter. Ne laisse pas l’eau au fond de la soucoupe ou du cache-pot.</p>
             <p>Des feuilles qui tombent ne disent pas, à elles seules, s’il manque de l’eau. Les <a href="https://www.jardinsdefrance.org/wp-content/uploads/2018/01/JdF645_7_Paroles-d-experts_v2.pdf#page=2" target="_blank" rel="noopener noreferrer">spécialistes des agrumes dans Jardins de France (PDF)</a> décrivent ce signe aussi bien en cas de manque que d’excès d’eau. Si le pot reste lourd et le terreau mouillé, n’arrose pas de nouveau : <a href="terreau-humide-hiver-balcon.html">vérifie d’abord la soucoupe et les trous d’évacuation</a>.</p>
 
+            <p>Si ton pot est assez léger pour être soulevé sans risque, compare son poids juste après l’égouttage et au prochain contrôle. Cette comparaison ne remplace pas le test du doigt, mais elle évite de te fier à la seule croûte sèche en surface. Si le bac est trop lourd, contrôle le terreau à deux endroits accessibles plutôt que d’essayer de le soulever.</p>
+
             <h2>Ne ressors pas le pot pour un seul après-midi doux</h2>
             <p>Au redoux, regarde surtout les températures prévues la nuit. S’il peut encore geler, garde le pot à l’abri ou prévois de pouvoir le rentrer sans difficulté. Quand les nuits restent hors gel, commence dans un coin lumineux mais abrité du vent et du plein soleil ; réhabitue ensuite le feuillage progressivement à son exposition habituelle.</p>
+            <p>Pour un petit pot que tu peux déplacer facilement, les premières sorties peuvent se faire en journée, avec retour à l’abri le soir. Si le bac est trop lourd pour faire ces allers-retours, attends plutôt plusieurs nuits annoncées hors gel avant de le remettre dehors. Ne change pas en même temps l’exposition et le rythme d’arrosage : recommence par contrôler le terreau dans son nouvel emplacement.</p>
 '@
     }
     "cultiver-ail-en-pot-balcon" = [ordered]@{
