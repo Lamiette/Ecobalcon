@@ -1,9 +1,6 @@
 name: Pinterest EcoBalcon
 
 on:
-  schedule:
-    # Prepare the upcoming Tuesday and Saturday ahead of time; publish times are Europe/Paris.
-    - cron: '23 7 * * 1,4'
   push:
     branches: [main]
     paths: ['scripts/pinterest/run-request.json']
