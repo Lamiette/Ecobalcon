@@ -1,5 +1,47 @@
 ﻿function Get-ArticleOverrides {
   return [ordered]@{
+    "pensees-jardiniere-hiver-balcon" = [ordered]@{
+      Title = "Pensées en jardinière en hiver : les garder jusqu’au printemps"
+      SeoTitle = "Pensées en jardinière en hiver : entretien et gel"
+      Description = "Tes pensées ne fleurissent plus ou baissent la tête ? Distingue les effets du gel d’un terreau trop humide et entretiens ta jardinière jusqu’au printemps."
+      Intro = "Pour garder tes pensées en jardinière pendant l’hiver, laisse-les à la lumière du jour, dans un bac percé dont le terreau reste frais sans être détrempé. Si les fleurs disparaissent après une période de gel, ne remplace pas aussitôt les plants et n’arrose pas par réflexe. Les pensées peuvent suspendre leur floraison par grand froid et reprendre au redoux. Sur un balcon, c’est surtout l’état du terreau et du pied de la plante qui doit guider tes gestes."
+      DatePublished = "2026-12-23T10:00:00+01:00"
+      DateModified = "2026-12-23T10:00:00+01:00"
+      AuthorName = "Clara Fontaine"
+      Category = "Entretien & astuces"
+      ImageFileName = "pensees-jardiniere-bois.jpg"
+      ImageAlt = "Pensées violettes dans une jardinière en bois"
+      TimeRequired = "PT5M"
+      BodyHtml = @'
+            <h2>Pourquoi les pensées arrêtent-elles de fleurir en hiver ?</h2>
+            <p>Les pensées à grandes fleurs, issues de <em>Viola × wittrockiana</em>, font partie des plantes couramment installées dans les balconnières d’automne. La <a href="https://www.snhf.org/fiche-plante/pensee-a-grande-fleur/" target="_blank" rel="noopener noreferrer">Société nationale d’horticulture de France</a> décrit une floraison qui s’interrompt lorsque les températures sont trop basses, puis reprend quand les conditions s’améliorent. Le seul fait de ne plus voir de fleurs au mois de janvier n’est donc pas inquiétant.</p>
+            <p>Ce guide concerne les plants déjà installés à l’extérieur en France métropolitaine. Si tu viens d’acheter un godet, vérifie qu’il est destiné à la culture en extérieur et reporte la plantation si la terre est gelée ou saturée d’eau. Le <a href="que-planter-en-octobre-sur-un-balcon.html">guide des plantations d’automne</a> détaille leur installation. En hiver, l’objectif n’est plus de remplir le bac, mais de conserver les plants en bon état.</p>
+
+            <h2>Après une nuit de gel, attends avant de tirer une conclusion</h2>
+            <p>Un matin froid, les fleurs peuvent pendre alors que la veille elles étaient encore dressées. Le pépiniériste <a href="https://www.promessedefleurs.com/conseil-plantes-jardin/ficheconseil/gelees-tardives-printemps-les-plantes-resistantes/" target="_blank" rel="noopener noreferrer">Promesse de Fleurs</a> décrit ce phénomène lors des gelées printanières. Une fleur peut se redresser quand le gel cesse ; ce n’est toutefois pas une garantie de récupération après un froid intense ou prolongé.</p>
+            <p>Ne tire pas sur les tiges et ne cherche pas à faire fondre le gel avec de l’eau chaude. Attends que la jardinière ait dégelé naturellement. Regarde ensuite le feuillage, les tiges et la terre à la base des plants, pas seulement la corolle. Si les feuilles tiennent bien, qu’aucune partie du pied ne se dégrade et que la terre est juste fraîche, laisse le bac en place et réobserve-le au prochain redoux. Une fleur abîmée ne signifie pas que le plant entier est perdu.</p>
+
+            <h2>Froid, manque d’eau ou terreau trop mouillé : que vérifier ?</h2>
+            <p>Une pensée affaissée n’indique pas à elle seule une cause. Après le dégel, glisse un doigt dans le terreau à quelques centimètres de profondeur, entre deux plants sans abîmer les racines. Vérifie aussi une extrémité de la jardinière : la pluie peut entrer d’un seul côté.</p>
+            <ul>
+              <li><strong>Le terreau est frais, sans eau libre :</strong> n’arrose pas davantage pour relancer la floraison. Attends une amélioration des conditions.</li>
+              <li><strong>La terre commence à sécher en profondeur :</strong> arrose au pied, doucement, hors période de gel, jusqu’à humidifier le mélange. Laisse sortir l’excédent.</li>
+              <li><strong>Le terreau colle, est gorgé d’eau ou baigne dans une soucoupe :</strong> reporte l’arrosage. Vide l’eau retenue, vérifie les sorties du bac et limite la pluie supplémentaire si possible.</li>
+            </ul>
+            <p>La SNHF signale que le froid combiné à l’humidité, surtout dans un sol qui draine mal, favorise la pourriture du collet, la jonction entre les racines et les tiges. Si tu observes une dégradation persistante à cet endroit, ne la prends pas pour une simple pause de floraison. Écarte les apports d’eau inutiles et demande un avis horticole si l’état des plants continue à empirer. Le <a href="terreau-humide-hiver-balcon.html">guide du terreau humide en hiver</a> détaille les vérifications de drainage.</p>
+
+            <h2>Où placer la jardinière si ton balcon n’est pas couvert ?</h2>
+            <p>Les pensées apprécient la lumière : garde-les au soleil lorsque le balcon en reçoit. Un emplacement lumineux et moins exposé aux rafales et aux grosses pluies est préférable à une étagère sombre. Si tu as un mur abrité à l’intérieur du balcon, rapproche la jardinière du mur sans obstruer les trous d’évacuation. Pose-la sur une surface stable et conserve l’accès à la porte.</p>
+            <p>Sans toit ni coin protégé, tu peux déjà éviter que le bac reste dans l’eau. Vérifie que le dessous ne repose pas sur une surface qui bouche les trous et vide le cache-pot ou la soucoupe après les pluies. En cas de froid marqué, les <a href="proteger-pots-gel-balcon.html">protections des contenants contre le gel</a> peuvent compléter cet emplacement ; elles ne rendent pas les racines invulnérables. Ne rentre pas systématiquement les pensées dans un séjour chauffé pour les faire fleurir.</p>
+
+            <h2>Deux exemples pour savoir quand intervenir</h2>
+            <p>Imagine une jardinière de 50 cm située derrière une rambarde, avec des pensées qui baissent la tête après une nuit froide et sèche. Au dégel, le terreau est encore frais et les feuilles restent vertes. Ne change rien à l’arrosage : attends et observe l’évolution des boutons et du feuillage.</p>
+            <p>Dans un autre bac semblable, plusieurs jours de pluie ont laissé de l’eau dans la soucoupe et la terre reste pâteuse. Cette fois, vide l’eau, libère les trous accessibles et, si tu peux déplacer le bac sans risque, rapproche-le de la façade. Au prochain contrôle hors gel, vérifie que le terreau s’égoutte et commence à perdre son excès d’humidité. Tant qu’il est saturé, n’ajoute pas d’eau. Ces deux cas illustrent pourquoi la même fleur affaissée ne doit pas déclencher le même geste.</p>
+
+            <h2>Au redoux, accompagne la reprise sans forcer la floraison</h2>
+            <p>Retire les fleurs réellement fanées quand les plants ont dégelé, en coupant leur pédoncule sans arracher les feuilles. Garde le feuillage vivant. Quand les journées s’adoucissent et que le terreau sèche plus rapidement, renouvelle le contrôle d’humidité avant d’ajuster l’arrosage. La revue <a href="https://www.jardinsdefrance.org/la-pensee-une-vieille-dame-toujours-en-piste/" target="_blank" rel="noopener noreferrer">Jardins de France</a> rappelle que la floraison peut reprendre avec une météo favorable. Si elle tarde, ne force pas la reprise avec un apport d’engrais dans un terreau froid. Un plant en état de reprendre est plus important qu’une jardinière fleurie chaque semaine de l’hiver.</p>
+'@
+    }
     "hiverner-citronnier-pot-balcon" = [ordered]@{
       Title = "Citronnier en pot en hiver : où le mettre quand le gel arrive ?"
       SeoTitle = "Hiverner un citronnier en pot sur le balcon"
@@ -1649,6 +1691,7 @@
             <h2>Décembre</h2>
             <p>Le rythme baisse franchement. C’est le bon moment pour faire le bilan et préparer une saison plus simple l’an prochain.</p>
             <p>Si tu cherches une floraison d’hiver pour un coin à mi-ombre, découvre comment <a href="rose-de-noel-en-pot-balcon.html">garder une rose de Noël en pot sur le balcon</a>.</p>
+            <p>Si tes pensées sont déjà en jardinière, apprends à distinguer <a href="pensees-jardiniere-hiver-balcon.html">une pause liée au froid d’un bac qui reste trop mouillé</a>.</p>
             <ul>
               <li>Observe ce qui a bien marché selon l’exposition et les volumes de pots.</li>
               <li>Note les variétés les plus fiables sur ton balcon.</li>
