@@ -1,5 +1,44 @@
 ﻿function Get-ArticleOverrides {
   return [ordered]@{
+    "jacinthe-noel-fanee-balcon" = [ordered]@{
+      Title = "Jacinthe de Noël fanée : que faire du bulbe quand on n’a qu’un balcon ?"
+      SeoTitle = "Jacinthe de Noël fanée : garder le bulbe en pot"
+      Description = "Ta jacinthe de Noël perd ses fleurs ? Selon qu’elle pousse en terre ou dans l’eau, découvre comment préserver le bulbe et tenter de le replanter sur ton balcon."
+      Intro = "Si ta jacinthe de Noël a fleuri dans un pot de terreau, ne jette pas le bulbe dès que les fleurs fanent. Coupe la tige florale, garde les feuilles vertes à la lumière et poursuis les arrosages sans excès jusqu’au jaunissement naturel du feuillage. Tu pourras ensuite tenter de replanter le bulbe en automne, même si tu n’as pas de jardin. En revanche, une jacinthe forcée sur une carafe d’eau a de très faibles chances de refleurir. Dans les deux cas, ne compte pas sur une nouvelle floraison dès le printemps prochain."
+      DatePublished = "2026-12-30T10:00:00+01:00"
+      DateModified = "2026-12-30T10:00:00+01:00"
+      AuthorName = "Clara Fontaine"
+      Category = "Entretien & astuces"
+      ImageFileName = "jacinthes-blanches-pot.jpg"
+      ImageAlt = "Jacinthes blanches en pot sur un fond en bois clair"
+      TimeRequired = "PT5M"
+      BodyHtml = @'
+            <h2>Pourquoi une jacinthe fleurie à Noël est un cas particulier</h2>
+            <p>En extérieur, la jacinthe orientale fleurit normalement au printemps. Les bulbes vendus en fleurs pour les fêtes ont été préparés pour fleurir plus tôt, après une période de froid contrôlée : c’est ce qu’on appelle le forçage. Cette floraison anticipée utilise une grande partie de leurs réserves. Une grappe de fleurs qui sèche après les fêtes marque la fin de la floraison, pas nécessairement la mort du bulbe.</p>
+            <p>Le travail commence donc à l’intérieur de ton appartement, même si tu comptes utiliser le balcon plus tard. Il ne s’agit pas de refaire fleurir la plante tout de suite, mais de lui laisser une occasion de reconstituer ses réserves. La <a href="https://www.snhf.org/fiche-plante/jacinthe/" target="_blank" rel="noopener noreferrer">fiche de la Société nationale d’horticulture de France</a> rappelle le cycle naturel de la jacinthe et sa sensibilité aux excès d’eau.</p>
+
+            <h2>Regarde d’abord comment le bulbe a été installé</h2>
+            <ul>
+              <li><strong>Dans un pot de terreau :</strong> si le bulbe et les feuilles sont en bon état, tu peux essayer de le conserver. Le feuillage encore vert peut participer à la reconstitution de ses réserves.</li>
+              <li><strong>Dans une carafe, avec les racines qui trempent :</strong> le forçage dans l’eau épuise particulièrement le bulbe. Selon les <a href="https://www.gammvert.fr/conseils-idees/faites-refleurir-votre-jacinthe-d-interieur" target="_blank" rel="noopener noreferrer">conseils de Gamm vert après floraison</a>, une jacinthe cultivée ainsi se reconstitue mal. Si tu ne disposes que d’un ou deux pots sur ton balcon, ne les réserve pas à une floraison aussi incertaine.</li>
+            </ul>
+            <p>Un cache-pot opaque peut masquer le contenant d’origine. Soulève délicatement celui-ci pour vérifier s’il est percé et si son fond reste dans l’eau. Inutile de sortir le bulbe du terreau ou de défaire les racines pour le regarder. Si tu observes un bulbe très mou qui se décompose, ne cherche pas à le sauver en augmentant les arrosages.</p>
+
+            <h2>Que couper et que garder après la floraison ?</h2>
+            <p>Lorsque toute la grappe est fanée, suis du regard la hampe florale, cette tige qui porte les fleurs. Coupe-la à sa base avec un outil propre, sans entamer le bulbe ni les feuilles. Les longues feuilles qui l’entourent doivent rester en place, même si elles s’écartent et rendent le pot moins décoratif.</p>
+            <p>Installe le pot près d’une fenêtre lumineuse, sans le coller à un radiateur. Pendant que les feuilles sont encore vertes, vérifie le terreau avec le doigt, sans blesser les racines. S’il commence à sécher, arrose doucement la terre autour du bulbe et vide l’eau qui s’accumule sous le pot. Si le mélange reste humide, attends avant d’arroser. Ne déplace pas immédiatement la plante sur ton balcon au milieu du gel ; garde-la dans un endroit lumineux à l’abri du froid intense.</p>
+            <p>Le changement d’aspect sera progressif. Les feuilles jaunissent puis se dessèchent naturellement lorsque le cycle s’achève. Tant que les feuilles sont majoritairement vertes, ne les coupe pas pour libérer la place. Le <a href="https://www.gerbeaud.com/reponses-experts/faire-refleurir-jacinthe-fanee,185.html" target="_blank" rel="noopener noreferrer">conseil de Gerbeaud pour les jacinthes forcées</a> privilégie ensuite la plantation en pleine terre et rappelle que la floraison peut rester modeste pendant plusieurs années.</p>
+
+            <h2>Quand le feuillage est sec, décide où garder le bulbe</h2>
+            <p>Une fois les feuilles entièrement desséchées, retire-les et cesse d’arroser. Tu peux confier le bulbe à une personne qui dispose d’un jardin : la plantation en pleine terre, à une saison appropriée, est l’option à privilégier pour espérer une récupération. Si tu souhaites plutôt tenter l’expérience dans un bac sur ton balcon, sors délicatement le bulbe de son petit pot, laisse-le sécher puis conserve-le au sec, au frais et à l’ombre jusqu’à l’automne. Garde une étiquette pour ne pas le confondre avec d’autres bulbes.</p>
+            <p>Le pépiniériste <a href="https://www.gammvert.fr/conseils-idees/que-faire-de-sa-jacinthe-d-interieur-fanee" target="_blank" rel="noopener noreferrer">Gamm vert propose une replantation automnale en pot</a> lorsqu’on ne possède pas de jardin. C’est une possibilité, pas une alternative dont le succès serait équivalent à celui de la pleine terre. Vérifie que le bulbe stocké reste ferme et sans dégradation avant de lui réserver du terreau.</p>
+
+            <h2>Un petit balcon : comment tenter la replantation en automne ?</h2>
+            <p>Imagine que tu aies reçu trois jacinthes dans un pot décoratif et que tu possèdes déjà un bac stable de 25 à 30 cm de diamètre. S’il est suffisamment profond, percé et disponible en automne, tu peux y installer les trois bulbes sains sans les serrer. Cette dimension est un exemple de contenant, pas une condition de réussite. Choisis un substrat qui laisse l’eau s’écouler, installe les pointes vers le haut et enterre les bulbes à environ 10 cm selon les repères de culture. Arrose à la plantation puis laisse égoutter. Ne réutilise pas le cache-pot étanche comme bac de culture.</p>
+            <p>Pose le pot entièrement à l’intérieur du balcon dans un coin lumineux, au soleil ou à mi-ombre. En hiver, vérifie surtout que la pluie ne maintient pas longtemps le terreau saturé. Nos <a href="terreau-humide-hiver-balcon.html">conseils pour un pot trop humide</a> permettent de contrôler les évacuations. Si des feuilles apparaissent au printemps sans fleurs, cela ne signifie pas que tu dois déterrer aussitôt le bulbe. Laisse le feuillage finir son cycle. Si tu as seulement un pot disponible et que tu préfères y obtenir des fleurs dès ce printemps, mieux vaut réserver ce contenant à des plants adaptés à la saison et donner la jacinthe à quelqu’un qui a un jardin.</p>
+            <p>Pour les bulbes neufs qui n’ont pas été forcés, le <a href="que-planter-en-octobre-sur-un-balcon.html">guide des plantations d’automne</a> explique comment préparer une composition de printemps. Ne confonds pas leur calendrier avec celui de ta jacinthe offerte à Noël : la récupération peut demander plusieurs saisons et rester sans résultat.</p>
+'@
+    }
     "pensees-jardiniere-hiver-balcon" = [ordered]@{
       Title = "Pensées en jardinière en hiver : les garder jusqu’au printemps"
       SeoTitle = "Pensées en jardinière en hiver : entretien et gel"
@@ -515,6 +554,7 @@
             <h3>Bulbes de printemps : ne pas tous les planter au même moment</h3>
             <p>Les narcisses, crocus et jacinthes se plantent de préférence tôt en automne. Si tu en achètes encore en octobre, choisis des bulbes fermes et sains et plante-les sans les laisser attendre. Pour les tulipes, novembre est un repère courant : inutile de tout installer le même week-end.</p>
             <p>Choisis un pot assez profond pour respecter la profondeur inscrite sur l’emballage et conserver du terreau sous les bulbes. Arrose après la plantation, puis vérifie l’humidité sans maintenir le mélange détrempé. Prévois aussi la suite : le feuillage devra rester après la floraison pour reconstituer les réserves. Sur un petit balcon, un pot séparé se déplace plus facilement qu’une grande composition mêlée aux légumes.</p>
+            <p>Si tu as reçu une jacinthe déjà fleurie en hiver, le cas est différent : découvre <a href="jacinthe-noel-fanee-balcon.html">comment conserver un bulbe de jacinthe après le forçage</a>.</p>
 
             <h2>Un exemple concret avec deux jardinières et un pot</h2>
             <p>Sur un balcon lumineux où les gelées arrivent tard, tu peux organiser une petite relance sans remplacer toutes les cultures :</p>
